@@ -38,20 +38,25 @@ cd contrail-kolla-ansible && git checkout contrail/ocata
 ```
 
 #### 2.2 Edit contrail-kolla-ansible/etc/kolla/globals.yml to set your values
+Edit <ip-addr>, <interface-name> and <image_names_from_daily>
 ```
-openstack_release: "4.0.0"
 kolla_internal_vip_address: "192.168.1.100"
-network_interface: "eth0"
 kolla_external_vip_address: "192.168.1.100"
-kolla_external_vip_interface: "eth0"
-neutron_plugin_agent: "opencontrail"
 contrail_api_interface_address: "192.168.1.100"
-enable_haproxy: "no"
+network_interface: "eth0"
+kolla_external_vip_interface: "eth0"
+
 neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180205195538-centos7-ocata"
 nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180205195538-centos7-ocata"
+
+openstack_release: "4.0.0"
+neutron_plugin_agent: "opencontrail"
+enable_haproxy: "no"
+
 ```
 
 #### 2.3 Update hosts contrail-kolla-ansible/ansible/inventory/all-in-one
+If you are running from the host directly then these defaults are fine
 ```
 # These initial groups are the only groups required to be modified. The
 # additional groups are for more control of the environment.
@@ -95,7 +100,7 @@ container_hosts:
 
 ```
 
-#### 3.3 Configure contrail container hosts contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
+#### 3.3 Configure contrail container hosts ~/contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
 
 ```
 CONTAINER_REGISTRY: opencontrailnightly
@@ -131,13 +136,13 @@ ansible-playbook -e '{"CONFIGURE_VMS":true}' -e '{"CONTAINER_VM_CONFIG":{"networ
 # 4. Deploy kolla containers
 
 ```
-cd contrail-kolla-ansible/kolla-ansible/ansible
+cd ~/contrail-kolla-ansible/ansible
 ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy site.yml
 ```
 
 # 5. Deploy contrail containers
 
 ```
-cd contrail-ansible-deployer
+cd ~/contrail-ansible-deployer
 ansible-playbook -e '{"CREATE_CONTAINERS":true}' -i inventory/ playbooks/deploy.yml
 ```
