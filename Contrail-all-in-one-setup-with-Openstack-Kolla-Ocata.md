@@ -74,7 +74,7 @@ localhost       ansible_connection=local
 #### 2.4 Run kolla ansible bootstrap to install kolla requirements on the host
 
 ```
-cd ~/contrail-ansible/kolla-ansible/ansible
+cd ~/contrail-kolla-ansible/ansible
 ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=bootstrap-servers kolla-host.yml
 ```
 
