@@ -9,11 +9,11 @@ Deploy Kolla containers using contrail-kolla-ansible and contrail containers usi
 5. Deploy Contrail containers
 ```
 
-# Setup base host
+# 1. Setup base host
 
 The steps given below assume a **Centos 7.4** base host. 
 
-1. Install Ansible 2.3 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
+1.1 Install Ansible 2.3 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
 ```
     yum install -y epel-release
     yum -y remove python-jinja2
@@ -22,31 +22,21 @@ The steps given below assume a **Centos 7.4** base host.
     yum -y install python-oslo-config
     yum -y install git
 ```
-2. This is required for "keepalived" to work:
+1.2 This is required for "keepalived" to work:
 ```
     modprobe ip_vs
 ```
 
-## The process
 
-- pull contrail-ansible playbooks for kolla
-- configure kolla ansible
-- run kolla ansible bootstrap
-- pull contrail-ansible-deployer playbooks for contrail
-- configure contrail ansible
-- run contrail ansible bootstrap
-- deploy kolla containers
-- deploy contrail containers
+# 2. Setup Kolla
 
-### Kolla preparation
-
-#### Get contrail-kolla-ansible for kolla
+2.1 Get contrail-kolla-ansible for kolla/ocata
 ```
 git clone https://github.com/Juniper/contrail-kolla-ansible.git
 cd contrail-kolla-ansible && git checkout contrail/ocata
 ```
 
-#### Configure kolla ansible
+2.2 Configure kolla ansible
 
 # Setting required parameters in the inventory
 1. Ensure the following parameters are set in contrail-kolla-ansible/etc/kolla/globals.yml:
@@ -82,7 +72,7 @@ cd contrail-kolla-ansible && git checkout contrail/ocata
     nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180131150536-centos7-ocata"
 ```
 
-2. Set/add the following parameters in ~/contrail-ansible/kolla-ansible/etc/kolla/globals.yml    
+2.3 Set/add the following parameters in ~/contrail-kolla-ansible/kolla-ansible/etc/kolla/globals.yml    
 
 ```
 kolla_install_type: "binary"
