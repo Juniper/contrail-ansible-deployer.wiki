@@ -56,19 +56,19 @@ nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-opensta
 # These initial groups are the only groups required to be modified. The
 # additional groups are for more control of the environment.
 [control]
-192.168.1.100       ansible_ssh_pass=contrail123
+localhost       ansible_connection=local
 
 [network]
-192.168.1.100       ansible_ssh_pass=contrail123
+localhost       ansible_connection=local
 
 [compute]
-192.168.1.100       ansible_ssh_pass=contrail123
+localhost       ansible_connection=local
 
 [storage]
-192.168.1.100       ansible_ssh_pass=contrail123
+localhost       ansible_connection=local
 
 [monitoring]
-192.168.1.100       ansible_ssh_pass=contrail123
+localhost       ansible_connection=local
 ```
 
 #### 2.4 Run kolla ansible bootstrap to install kolla requirements on the host
