@@ -1,8 +1,15 @@
 # Instructions for installing Contrail Micro Services with Kolla
 
 Deploy Kolla containers using contrail-kolla-ansible and contrail containers using contrail-ansible-deployer
+```
+1. Setup base host
+2. Setup Kolla
+3. Setup Contrail
+4. Deploy Kolla containers
+5. Deploy Contrail containers
+```
 
-# Pre-requisites for the base host
+# Setup base host
 
 The steps given below assume a **Centos 7.4** base host. 
 
