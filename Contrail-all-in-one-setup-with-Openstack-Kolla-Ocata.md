@@ -91,7 +91,7 @@ git clone http://github.com/Juniper/contrail-ansible-deployer
 ```
 
 #### 3.2 Configure inventory contrail-ansible-deployer/inventory/hosts
-
+Edit ip-addr
 ```
 container_hosts:
   hosts:
