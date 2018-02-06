@@ -40,15 +40,15 @@ cd contrail-kolla-ansible && git checkout contrail/ocata
 #### 2.2 Edit contrail-kolla-ansible/etc/kolla/globals.yml to set your values
 ```
 openstack_release: "4.0.0"
-kolla_internal_vip_address: "192.168.1.60"
-network_interface: "eth1"
-kolla_external_vip_address: "192.168.1.60"
-kolla_external_vip_interface: "eth1"
+kolla_internal_vip_address: "192.168.1.100"
+network_interface: "eth0"
+kolla_external_vip_address: "192.168.1.100"
+kolla_external_vip_interface: "eth0"
 neutron_plugin_agent: "opencontrail"
-contrail_api_interface_address: "192.168.1.60"
+contrail_api_interface_address: "192.168.1.100"
 enable_haproxy: "no"
-neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180131150536-centos7-ocata"
-nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180131150536-centos7-ocata"
+neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180205195538-centos7-ocata"
+nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180205195538-centos7-ocata"
 ```
 
 #### 2.3 Update hosts contrail-kolla-ansible/ansible/inventory/all-in-one
@@ -80,36 +80,30 @@ ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/k
 
 # 3.Contrail preparation
 
-#### Get contrail-ansible-deployer
+#### 3.1 Get contrail-ansible-deployer
 ```
 git clone http://github.com/Juniper/contrail-ansible-deployer
 ```
 
-#### Configure contrail ansible deployer
+#### 3.2 Configure inventory contrail-ansible-deployer/inventory/hosts
 
-1. Add hosts to the inventory    
 ```
-cat ~/contrail-ansible-deployer/inventory/hosts
 container_hosts:
   hosts:
     192.168.1.100:
-      ansible_ssh_pass: contrail123
-    192.168.1.101:
-      ansible_ssh_pass: contrail123
-    192.168.1.102:
-      ansible_ssh_pass: contrail123
+      ansible_connection: local
+
 ```
 
-2. Configure Contrail containers    
-Set the following parameters:    
+#### 3.3 Configure contrail container hosts contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
+
 ```
-cat ~/contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
-CONTAINER_REGISTRY: michaelhenkel
+CONTAINER_REGISTRY: opencontrailnightly
 contrail_configuration:
   OPENSTACK_VERSION: ocata
   LINUX_DISTR: centos7
-  CONTRAIL_VERSION: 4.1.0.0-8
-  CONTROLLER_NODES: 192.168.1.100,192.168.1.101,192.168.1.102
+  CONTRAIL_VERSION: master-20180205195538
+  CONTROLLER_NODES: 192.168.1.100
   CLOUD_ORCHESTRATOR: openstack
   AUTH_MODE: keystone
   KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
@@ -124,42 +118,26 @@ roles:
     analytics:
     analyticsdb:
     vrouter:
-  192.168.1.101:
-    configdb:
-    config:
-    control:
-    webui:
-    analytics:
-    analyticsdb:
-    vrouter:
-  192.168.1.102:
-    configdb:
-    config:
-    control:
-    webui:
-    analytics:
-    analyticsdb:
-    vrouter:
+
 ```
 
-3. install Contrail requirements    
+#### 3.4 Install Contrail requirements    
 It is important to specify a working ntp server.    
 ```
-ansible-playbook -e '{"CONFIGURE_VMS":true}' -e '{"CONTAINER_VM_CONFIG":{"network":{"ntpserver":"192.168.1.1"}}}' -t configure_vms -i inventory/ playbooks/deploy.yml
+ansible-playbook -e '{"CONFIGURE_VMS":true}' -e '{"CONTAINER_VM_CONFIG":{"network":{"ntpserver":"10.84.5.100"}}}' -t configure_vms -i inventory/ playbooks/deploy.yml
 ```
 
-### Container deployment
 
-#### Deploy kolla containers
+# 4. Deploy kolla containers
 
 ```
-cd ~/contrail-ansible/kolla-ansible/ansible
+cd contrail-kolla-ansible/kolla-ansible/ansible
 ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy site.yml
 ```
 
-#### Deploy Contrail containers
+# 5. Deploy contrail containers
 
 ```
-cd ~/contrail-ansible-deployer
+cd contrail-ansible-deployer
 ansible-playbook -e '{"CREATE_CONTAINERS":true}' -i inventory/ playbooks/deploy.yml
 ```
