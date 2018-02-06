@@ -4,12 +4,26 @@ This set of instructions explains how to separately install Contrail Micro Servi
 with Kolla OpenStack containers. This installation procedure does not use Kolla    
 Ansible to deploy Contrail but the contrail-ansible-deployer.    
 
-## Prerequisites
+# Pre-requisites for the base host
 
-The example configuration assumes a multi-node setup with three hosts:   
-192.168.1.100, 192.168.1.101, 192.168.1.102    
-All hosts contain all roles (OpenStack, Contrail, Compute).    
-The hosts have to be installed with CentOS 7.4.    
+The steps given below assume a **Centos 7.4** base host. 
+
+1. `yum install -y epel-release `
+
+3. Install Ansible 2.3 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
+```shell
+    yum -y remove python-jinja2
+    yum -y install centos-release-openstack-ocata
+    yum -y install ansible-2.3.1.0
+    yum -y install python-oslo-config
+```
+4. This is required for "keepalived" to work:
+```shell
+    modprobe ip_vs
+```
+5. `git clone https://github.com/Juniper/contrail-kolla-ansible.git`
+
+6. `cd contrail-kolla-ansible && git checkout contrail/ocata`
 
 ## The process
 
