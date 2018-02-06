@@ -155,6 +155,7 @@ ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/k
 
 # 7. Install Openstack client packages
 ```
+cd ~/contrail-kolla-ansible/ansible
 ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy post-deploy-contrail.yml
 ```
 
