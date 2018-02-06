@@ -1,8 +1,6 @@
 # Instructions for installing Contrail Micro Services with Kolla
 
-This set of instructions explains how to separately install Contrail Micro Services    
-with Kolla OpenStack containers. This installation procedure does not use Kolla    
-Ansible to deploy Contrail but the contrail-ansible-deployer.    
+Deploy Kolla containers using contrail-kolla-ansible and contrail containers using contrail-ansible-deployer
 
 # Pre-requisites for the base host
 
@@ -22,9 +20,6 @@ The steps given below assume a **Centos 7.4** base host.
 ```shell
     modprobe ip_vs
 ```
-5. `git clone https://github.com/Juniper/contrail-kolla-ansible.git`
-
-6. `cd contrail-kolla-ansible && git checkout contrail/ocata`
 
 ## The process
 
@@ -42,16 +37,43 @@ The steps given below assume a **Centos 7.4** base host.
 #### Get contrail-ansible for kolla
 ```
 git clone https://github.com/Juniper/contrail-ansible.git
+cd contrail-kolla-ansible && git checkout contrail/ocata
 ```
 
 #### Configure kolla ansible
 
-1. Create the passwords.yml and the globals.yml file    
+# Setting required parameters in the inventory
+1. Ensure the following parameters are set in contrail-kolla-ansible/etc/kolla/globals.yml:
+```yaml
+    # This is the IP address where contrail services are running - will be used to configure the contrail neutron plugin
+    contrail_api_interface_address: 192.168.1.50
 
-```
-cd ~/contrail-ansible/kolla-ansible/etc/kolla
-cp passwords.yml.original passwords.yml
-cp globals.yml.original globals.yml
+    # The kolla containers from stable/ocata use tag 4.0.0 in the dockerhub. For latest(nightly?) containers, this can be changed to "ocata", but it might not be stable.
+    docker_namespace: kolla
+    kolla_base_distro: centos
+    kolla_install_type: binary    
+    openstack_release: 4.0.0
+
+    # Retain the following - these are workarounds to make kolla openstack talk keystone v2
+    enable_keystone_v3: 'no'
+    keystone_admin_url: '{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}'
+    keystone_admin_user: admin
+    keystone_internal_url: '{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}'
+    keystone_public_url: '{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}'
+
+    # Refer to https://github.com/Juniper/contrail-kolla-ansible/blob/stable/ocata/ansible/group_vars/all.yml for explanations of each variable. Following parameters might need customization
+
+    kolla_external_vip_address: 192.168.1.50
+    kolla_external_vip_interface: eth1
+    kolla_internal_vip_address: 192.168.1.50
+    network_interface: eth1
+    neutron_plugin_agent: opencontrail
+    enable_haproxy: "no"   <--- This is required if a virtual IP is not required for the kolla_internal_vip_address and you have specified an interface IP.
+    rabbitmq_user: openstack
+
+    #Override the following variables to point to the latest build of the neutron-init and compute-init containers. These containers provide the required binaries and the contrail neutron plugin and compute packages.
+    neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180131150536-centos7-ocata"
+    nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180131150536-centos7-ocata"
 ```
 
 2. Set/add the following parameters in ~/contrail-ansible/kolla-ansible/etc/kolla/globals.yml    
