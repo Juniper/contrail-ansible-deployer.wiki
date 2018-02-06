@@ -83,7 +83,7 @@ cd ~/contrail-kolla-ansible/ansible
 ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=bootstrap-servers kolla-host.yml
 ```
 
-# 3.Contrail preparation
+# 3. Contrail preparation
 
 #### 3.1 Get contrail-ansible-deployer
 ```
