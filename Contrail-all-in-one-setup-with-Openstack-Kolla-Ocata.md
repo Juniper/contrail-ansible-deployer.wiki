@@ -34,9 +34,9 @@ The steps given below assume a **Centos 7.4** base host.
 
 ### Kolla preparation
 
-#### Get contrail-ansible for kolla
+#### Get contrail-kolla-ansible for kolla
 ```
-git clone https://github.com/Juniper/contrail-ansible.git
+git clone https://github.com/Juniper/contrail-kolla-ansible.git
 cd contrail-kolla-ansible && git checkout contrail/ocata
 ```
 
