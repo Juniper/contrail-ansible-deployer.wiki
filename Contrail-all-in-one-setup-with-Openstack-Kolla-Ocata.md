@@ -146,3 +146,21 @@ ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/k
 cd ~/contrail-ansible-deployer
 ansible-playbook -e '{"CREATE_CONTAINERS":true}' -i inventory/ playbooks/deploy.yml
 ```
+
+# 6. Create the /etc/kolla/admin-openrc.sh
+```
+cd ~/contrail-kolla-ansible/ansible
+ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy post-deploy.yml
+```
+
+# 7. Install Openstack client packages
+```
+ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=deploy post-deploy-contrail.yml
+```
+
+# 8. Run openstack commands
+```
+source /etc/kolla/admin-openrc.sh
+openstack network list
+openstack image list
+```
