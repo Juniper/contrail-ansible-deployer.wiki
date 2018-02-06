@@ -13,7 +13,8 @@ Deploy Kolla containers using contrail-kolla-ansible and contrail containers usi
 
 The steps given below assume a **Centos 7.4** base host. 
 
-#### 1.1 Install Ansible 2.3 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
+#### 1.1 Install Ansible 2.3 
+(centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
 ```
     yum install -y epel-release
     yum -y remove python-jinja2
@@ -36,114 +37,48 @@ git clone https://github.com/Juniper/contrail-kolla-ansible.git
 cd contrail-kolla-ansible && git checkout contrail/ocata
 ```
 
-#### 2.2 Configure kolla ansible
-
-# Setting required parameters in the inventory
-1. Ensure the following parameters are set in contrail-kolla-ansible/etc/kolla/globals.yml:
-```yaml
-    # This is the IP address where contrail services are running - will be used to configure the contrail neutron plugin
-    contrail_api_interface_address: 192.168.1.50
-
-    # The kolla containers from stable/ocata use tag 4.0.0 in the dockerhub. For latest(nightly?) containers, this can be changed to "ocata", but it might not be stable.
-    docker_namespace: kolla
-    kolla_base_distro: centos
-    kolla_install_type: binary    
-    openstack_release: 4.0.0
-
-    # Retain the following - these are workarounds to make kolla openstack talk keystone v2
-    enable_keystone_v3: 'no'
-    keystone_admin_url: '{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}'
-    keystone_admin_user: admin
-    keystone_internal_url: '{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}'
-    keystone_public_url: '{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}'
-
-    # Refer to https://github.com/Juniper/contrail-kolla-ansible/blob/stable/ocata/ansible/group_vars/all.yml for explanations of each variable. Following parameters might need customization
-
-    kolla_external_vip_address: 192.168.1.50
-    kolla_external_vip_interface: eth1
-    kolla_internal_vip_address: 192.168.1.50
-    network_interface: eth1
-    neutron_plugin_agent: opencontrail
-    enable_haproxy: "no"   <--- This is required if a virtual IP is not required for the kolla_internal_vip_address and you have specified an interface IP.
-    rabbitmq_user: openstack
-
-    #Override the following variables to point to the latest build of the neutron-init and compute-init containers. These containers provide the required binaries and the contrail neutron plugin and compute packages.
-    neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180131150536-centos7-ocata"
-    nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180131150536-centos7-ocata"
+#### 2.2 Edit contrail-kolla-ansible/etc/kolla/globals.yml to set your values
+```
+openstack_release: "4.0.0"
+kolla_internal_vip_address: "192.168.1.60"
+network_interface: "eth1"
+kolla_external_vip_address: "192.168.1.60"
+kolla_external_vip_interface: "eth1"
+neutron_plugin_agent: "opencontrail"
+contrail_api_interface_address: "192.168.1.60"
+enable_haproxy: "no"
+neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180131150536-centos7-ocata"
+nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180131150536-centos7-ocata"
 ```
 
-2.3 Set/add the following parameters in ~/contrail-kolla-ansible/kolla-ansible/etc/kolla/globals.yml    
-
+#### 2.3 Update hosts contrail-kolla-ansible/ansible/inventory/all-in-one
 ```
-kolla_install_type: "binary"
-openstack_release: "contrail_4_1_8"
-docker_registry: "10.84.22.43:5000"
-keystone_admin_user: admin
-contrail_api_interface_address: "192.168.1.100"
-enable_keystone_v3: "no"
-kolla_external_vip_address: 192.168.1.100
-kolla_external_vip_interface: eth0
-kolla_internal_vip_address: 192.168.1.100
-network_interface: eth0
-neutron_plugin_agent: opencontrail
-rabbitmq_user: openstack
-contrail_docker_registry: 10.84.22.43:5000
-enable_nova_compute: 'yes'
-```
-
-Adjust the above values.    
-
-3. Add your hosts to the inventory    
-
-```
-cat ~/contrail-ansible/kolla-ansible/ansible/inventory/all-in-one |head -40
 # These initial groups are the only groups required to be modified. The
 # additional groups are for more control of the environment.
 [control]
 192.168.1.100       ansible_ssh_pass=contrail123
-192.168.1.101       ansible_ssh_pass=contrail123
-192.168.1.102       ansible_ssh_pass=contrail123
 
 [network]
 192.168.1.100       ansible_ssh_pass=contrail123
-192.168.1.101       ansible_ssh_pass=contrail123
-192.168.1.102       ansible_ssh_pass=contrail123
 
 [compute]
 192.168.1.100       ansible_ssh_pass=contrail123
-192.168.1.101       ansible_ssh_pass=contrail123
-192.168.1.102       ansible_ssh_pass=contrail123
 
 [storage]
 192.168.1.100       ansible_ssh_pass=contrail123
-192.168.1.101       ansible_ssh_pass=contrail123
-192.168.1.102       ansible_ssh_pass=contrail123
 
 [monitoring]
 192.168.1.100       ansible_ssh_pass=contrail123
-192.168.1.101       ansible_ssh_pass=contrail123
-192.168.1.102       ansible_ssh_pass=contrail123
 ```
 
-Make sure that ssh from the deployment machine to the hosts works.    
-
-4. Enable qemu instead of kvm for nested HV (optional, only required if hosts are VMs)    
-```
-cd ~/contrail-ansible/kolla-ansible/ansible
-cat << EOF > ../etc/kolla/config/nova/nova-compute.conf
-[libvirt]
-virt_type=qemu
-EOF
-```
-
-#### Run kolla ansible bootstrap to install kolla requirements on the host
+#### 2.4 Run kolla ansible bootstrap to install kolla requirements on the host
 
 ```
 cd ~/contrail-ansible/kolla-ansible/ansible
 ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/kolla/passwords.yml -e action=bootstrap-servers kolla-host.yml
 ```
 
-### Contrail preparation
+# 3.Contrail preparation
 
 #### Get contrail-ansible-deployer
 ```
