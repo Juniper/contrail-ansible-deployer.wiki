@@ -56,7 +56,7 @@ enable_haproxy: "no"
 ```
 
 #### 2.3 Update hosts contrail-kolla-ansible/ansible/inventory/all-in-one
-*If you are not running ansible playbook on the all-in-one host only then edit this file to replace localhost with ip-address of the all-in-one host. For now please run locally*
+*There is no need to edit this file if you are running ansible directly on the all-in-one host*
 ```
 # These initial groups are the only groups required to be modified. The
 # additional groups are for more control of the environment.
