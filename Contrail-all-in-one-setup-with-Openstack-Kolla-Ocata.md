@@ -13,7 +13,7 @@ Deploy Kolla containers using contrail-kolla-ansible and contrail containers usi
 
 The steps given below assume a **Centos 7.4** base host. 
 
-1.1 Install Ansible 2.3 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
+#### 1.1 Install Ansible 2.3 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
 ```
     yum install -y epel-release
     yum -y remove python-jinja2
@@ -22,7 +22,7 @@ The steps given below assume a **Centos 7.4** base host.
     yum -y install python-oslo-config
     yum -y install git
 ```
-1.2 This is required for "keepalived" to work:
+#### 1.2 This is required for "keepalived" to work:
 ```
     modprobe ip_vs
 ```
@@ -30,13 +30,13 @@ The steps given below assume a **Centos 7.4** base host.
 
 # 2. Setup Kolla
 
-2.1 Get contrail-kolla-ansible for kolla/ocata
+#### 2.1 Get contrail-kolla-ansible for kolla/ocata
 ```
 git clone https://github.com/Juniper/contrail-kolla-ansible.git
 cd contrail-kolla-ansible && git checkout contrail/ocata
 ```
 
-2.2 Configure kolla ansible
+#### 2.2 Configure kolla ansible
 
 # Setting required parameters in the inventory
 1. Ensure the following parameters are set in contrail-kolla-ansible/etc/kolla/globals.yml:
