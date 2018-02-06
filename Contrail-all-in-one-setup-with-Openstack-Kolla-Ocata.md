@@ -177,7 +177,7 @@ roles:
 3. install Contrail requirements    
 It is important to specify a working ntp server.    
 ```
-ansible-playbook -e '{"CONFIGURE_VMS":true}' -e '{"CONTAINER_VM_CONFIG":{"network":{"ntpserver":"192.168.1.1"}}}' -i inventory/ playbooks/deploy.yml
+ansible-playbook -e '{"CONFIGURE_VMS":true}' -e '{"CONTAINER_VM_CONFIG":{"network":{"ntpserver":"192.168.1.1"}}}' -t configure_vms -i inventory/ playbooks/deploy.yml
 ```
 
 ### Container deployment
