@@ -112,7 +112,7 @@ contrail_configuration:
   AUTH_MODE: keystone
   KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
   KEYSTONE_AUTH_HOST: 192.168.1.100
-  RABBITMQ_PORT: 5673
+  RABBITMQ_NODE_PORT: 5673
 roles:
   192.168.1.100:
     config_database:
