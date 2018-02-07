@@ -47,8 +47,8 @@ contrail_api_interface_address: "192.168.1.100"
 network_interface: "eth0"
 kolla_external_vip_interface: "eth0"
 
-neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180206200124-centos7-ocata"
-nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180206200124-centos7-ocata"
+neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180205195538-centos7-ocata"
+nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180205195538-centos7-ocata"
 
 openstack_release: "4.0.0"
 neutron_plugin_agent: "opencontrail"
@@ -98,6 +98,7 @@ ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/k
 #### 3.1 Get contrail-ansible-deployer
 ```
 git clone http://github.com/Juniper/contrail-ansible-deployer
+git checkout ff44e8a4a61b8c2a7fd31e44e755ed4a14249490
 ```
 
 #### 3.2 Configure inventory contrail-ansible-deployer/inventory/hosts
@@ -111,11 +112,11 @@ container_hosts:
 ```
 
 #### 3.3 Create/update contrail container hosts ~/contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
-Edit ip-addr, docker registry and docker tag (CONTRAIL_VERSION)
+Edit ip-addr, vrouter-gateway, docker registry and docker tag (CONTRAIL_VERSION)
 ```
 CONTAINER_REGISTRY: opencontrailnightly
 contrail_configuration:
-  CONTRAIL_VERSION: master-20180206200124-centos7-ocata
+  CONTRAIL_VERSION: master-20180205195538-centos7-ocata
   CONTROLLER_NODES: 192.168.1.100
   CLOUD_ORCHESTRATOR: openstack
   AUTH_MODE: keystone
@@ -124,14 +125,15 @@ contrail_configuration:
   KEYSTONE_AUTH_URL_VERSION: "/v3"
   RABBITMQ_NODE_PORT: 5673
   PHYSICAL_INTERFACE: eth0
+  VROUTER_GATEWAY: 192.168.0.254
 roles:
   192.168.1.100:
-    config_database:
+    configdb:
     config:
     control:
     webui:
     analytics:
-    analytics_database:
+    analyticsdb:
     vrouter:
 
 ```
