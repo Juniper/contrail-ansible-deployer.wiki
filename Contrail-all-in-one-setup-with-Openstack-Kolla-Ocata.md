@@ -123,7 +123,7 @@ contrail_configuration:
   KEYSTONE_AUTH_HOST: 192.168.1.100
   KEYSTONE_AUTH_URL_VERSION: "/v3"
   RABBITMQ_NODE_PORT: 5673
-  PHYSICAL_INTERFACE: eth2
+  PHYSICAL_INTERFACE: eth0
 roles:
   192.168.1.100:
     config_database:
