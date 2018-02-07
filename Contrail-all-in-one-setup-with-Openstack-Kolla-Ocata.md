@@ -65,27 +65,6 @@ enable_haproxy: "no"
 
 ```
 
-#### 2.3 Update hosts contrail-kolla-ansible/ansible/inventory/all-in-one
-*There is no need to edit this file if you are running ansible directly on the all-in-one host*
-```
-# These initial groups are the only groups required to be modified. The
-# additional groups are for more control of the environment.
-[control]
-localhost       ansible_connection=local
-
-[network]
-localhost       ansible_connection=local
-
-[compute]
-localhost       ansible_connection=local
-
-[storage]
-localhost       ansible_connection=local
-
-[monitoring]
-localhost       ansible_connection=local
-```
-
 #### 2.4 [ONLY for VM all-in-one: enable nested mode]
 Enable qemu instead of kvm for nested HV (optional, only required if hosts are VMs)
 ```
