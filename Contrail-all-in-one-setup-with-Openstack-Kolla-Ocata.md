@@ -37,7 +37,7 @@ git clone https://github.com/Juniper/contrail-kolla-ansible.git
 cd contrail-kolla-ansible && git checkout contrail/ocata
 ```
 
-#### 2.2 Overwrite this file contrail-kolla-ansible/etc/kolla/globals.yml to set your values
+#### 2.2 OVERWRITE this file contrail-kolla-ansible/etc/kolla/globals.yml to set your values
 Edit ip-addr, interface-name and image_names_from_daily. 
 Get build information from: hub.docker.com/r/opencontrailnightly/
 ```
