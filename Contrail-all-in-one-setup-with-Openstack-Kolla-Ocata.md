@@ -101,7 +101,7 @@ container_hosts:
 
 ```
 
-#### 3.3 Configure contrail container hosts ~/contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
+#### 3.3 Create/update contrail container hosts ~/contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
 Edit ip-addr, docker registry and docker tag (CONTRAIL_VERSION)
 ```
 CONTAINER_REGISTRY: opencontrailnightly
