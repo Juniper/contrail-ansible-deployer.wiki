@@ -117,12 +117,12 @@ contrail_configuration:
   RABBITMQ_PORT: 5673
 roles:
   192.168.1.100:
-    configdb:
+    config_database:
     config:
     control:
     webui:
     analytics:
-    analyticsdb:
+    analytics_database:
     vrouter:
 
 ```
