@@ -77,7 +77,7 @@ localhost       ansible_connection=local
 localhost       ansible_connection=local
 ```
 
-#### 2.4 [NEEDED only for all-in-one VM to enable nested mode]
+#### 2.4 [ONLY for VM all-in-one: enable nested mode]
 Enable qemu instead of kvm for nested HV (optional, only required if hosts are VMs)
 ```
 cd ~/contrail-kolla-ansible/ansible
