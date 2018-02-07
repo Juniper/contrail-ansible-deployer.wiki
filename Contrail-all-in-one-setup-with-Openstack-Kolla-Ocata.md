@@ -121,7 +121,10 @@ contrail_configuration:
   AUTH_MODE: keystone
   KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
   KEYSTONE_AUTH_HOST: 192.168.1.100
+  KEYSTONE_AUTH_URL_VERSION: "/v3"
   RABBITMQ_NODE_PORT: 5673
+  PHYSICAL_INTERFACE: eth2
+  VROUTER_GATEWAY: 192.168.10.1
 roles:
   192.168.1.100:
     config_database:
@@ -133,6 +136,7 @@ roles:
     vrouter:
 
 ```
+*[Refer here for a list of all possible configuration parameters for contrail_configuration](https://github.com/Juniper/contrail-container-builder/blob/master/containers/base/common.sh)*
 
 #### 3.4 Install Contrail requirements    
 It is important to specify a working ntp server.    
