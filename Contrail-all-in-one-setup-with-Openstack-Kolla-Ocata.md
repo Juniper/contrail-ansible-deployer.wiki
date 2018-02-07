@@ -65,16 +65,7 @@ enable_haproxy: "no"
 
 ```
 
-#### 2.4 [ONLY for VM all-in-one: enable nested mode]
-Enable qemu instead of kvm for nested HV (optional, only required if hosts are VMs)
-```
-cd ~/contrail-kolla-ansible/ansible
-cat << EOF > ../etc/kolla/config/nova/nova-compute.conf
-[libvirt]
-virt_type=qemu
-EOF
-```
-#### 2.5 Run kolla ansible bootstrap to install kolla requirements on the host
+#### 2.3 Run kolla ansible bootstrap to install kolla requirements on the host
 
 ```
 cd ~/contrail-kolla-ansible/ansible
@@ -113,7 +104,7 @@ contrail_configuration:
   KEYSTONE_AUTH_URL_VERSION: "/v3"
   RABBITMQ_NODE_PORT: 5673
   PHYSICAL_INTERFACE: eth0
-  VROUTER_GATEWAY: 192.168.0.254
+  VROUTER_GATEWAY: 192.168.1.254
 roles:
   192.168.1.100:
     configdb:
@@ -125,7 +116,6 @@ roles:
     vrouter:
 
 ```
-*[Refer here for a list of all possible configuration parameters for contrail_configuration](https://github.com/Juniper/contrail-container-builder/blob/master/containers/base/common.sh)*
 
 #### 3.4 Install Contrail requirements    
 It is important to specify a working ntp server.    
@@ -165,4 +155,17 @@ ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/k
 source /etc/kolla/admin-openrc.sh
 openstack network list
 openstack image list
+```
+
+#9. Test your setup with VM to VM ping
+```
+source /etc/kolla/admin-openrc.sh
+wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
+openstack image create cirros2 --disk-format qcow2 --public --container-format bare --file cirros-0.4.0-x86_64-disk.img                                      
+openstack network create testvn
+openstack subnet create --subnet-range 192.168.100.0/24 --network testvn subnet1
+openstack flavor create --ram 512 --disk 1 --vcpus 1 m1.tiny
+NET_ID=`openstack network list | grep testvn | awk -F '|' '{print $2}' | tr -d ' '`
+openstack server create --flavor m1.tiny --image cirros2 --nic net-id=${NET_ID} test_vm1
+openstack server create --flavor m1.tiny --image cirros2 --nic net-id=${NET_ID} test_vm2
 ```
