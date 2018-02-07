@@ -22,12 +22,21 @@ The steps given below assume a **Centos 7.4** base host.
     yum -y install ansible-2.3.1.0
     yum -y install python-oslo-config
     yum -y install git
+    yum -y install net-tools
+    yum -y install wget
 ```
 #### 1.2 This is required for "keepalived" to work:
 ```
     modprobe ip_vs
 ```
 
+#### 1.3 Get interface-name, ip-address and vrouter-gateway information:
+```
+    # Get interface name and ip address
+      ip address
+    # Get the gateway
+      ip route | grep default | awk '{print $3}'
+```
 
 # 2. Setup Kolla
 
