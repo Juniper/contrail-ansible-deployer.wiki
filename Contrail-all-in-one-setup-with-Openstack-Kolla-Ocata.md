@@ -102,13 +102,11 @@ container_hosts:
 ```
 
 #### 3.3 Configure contrail container hosts ~/contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
-
+Edit ip-addr, docker registry and docker tag (CONTRAIL_VERSION)
 ```
 CONTAINER_REGISTRY: opencontrailnightly
 contrail_configuration:
-  OPENSTACK_VERSION: ocata
-  LINUX_DISTR: centos7
-  CONTRAIL_VERSION: master-20180205195538
+  CONTRAIL_VERSION: master-20180205195538-centos7-ocata
   CONTROLLER_NODES: 192.168.1.100
   CLOUD_ORCHESTRATOR: openstack
   AUTH_MODE: keystone
