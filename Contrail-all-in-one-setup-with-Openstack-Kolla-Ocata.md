@@ -77,7 +77,6 @@ ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/k
 #### 3.1 Get contrail-ansible-deployer
 ```
 git clone http://github.com/Juniper/contrail-ansible-deployer
-git checkout ff44e8a4a61b8c2a7fd31e44e755ed4a14249490
 ```
 
 #### 3.2 Configure inventory contrail-ansible-deployer/inventory/hosts
@@ -107,12 +106,12 @@ contrail_configuration:
   VROUTER_GATEWAY: 192.168.1.254
 roles:
   192.168.1.100:
-    configdb:
+    config_database:
     config:
     control:
     webui:
     analytics:
-    analyticsdb:
+    analytics_database:
     vrouter:
 
 ```
