@@ -76,8 +76,9 @@ ansible-playbook -i inventory/all-in-one -e@../etc/kolla/globals.yml -e@../etc/k
 
 #### 3.1 Get contrail-ansible-deployer
 ```
+cd
 git clone http://github.com/Juniper/contrail-ansible-deployer
-
+cd contrail-ansible-deployer
 ```
 
 #### 3.2 Configure inventory contrail-ansible-deployer/inventory/hosts
