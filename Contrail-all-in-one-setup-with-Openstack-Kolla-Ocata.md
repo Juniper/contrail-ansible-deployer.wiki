@@ -94,8 +94,8 @@ container_hosts:
 #### 3.3 Create/update contrail container hosts ~/contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
 Edit ip-addr, vrouter-gateway, docker registry and docker tag (CONTRAIL_VERSION)
 ```
-CONTAINER_REGISTRY: opencontrailnightly
 contrail_configuration:
+  CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: master-20180205195538-centos7-ocata
   CONTROLLER_NODES: 192.168.1.100
   CLOUD_ORCHESTRATOR: openstack
