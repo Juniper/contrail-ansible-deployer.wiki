@@ -16,7 +16,7 @@ The steps given below assume a **Centos 7.4** base host.
 #### 1.1 Install Ansible 2.3 
 (centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
 ```
-yum install -y epel-release
+yum -y install epel-release
 yum -y remove python-jinja2
 yum -y install centos-release-openstack-ocata
 yum -y install ansible-2.3.1.0
