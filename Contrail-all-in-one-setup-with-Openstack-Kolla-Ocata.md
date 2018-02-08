@@ -50,7 +50,6 @@ cd contrail-kolla-ansible && git checkout contrail/ocata
 
 #### 2.2 OVERWRITE this file contrail-kolla-ansible/etc/kolla/globals.yml to set your values
 Edit ip-addr, interface-name and image_names_from_daily. 
-Get build information from: **hub.docker.com/r/opencontrailnightly/**
 ```
 kolla_internal_vip_address: "192.168.1.100"
 kolla_external_vip_address: "192.168.1.100"
@@ -58,8 +57,8 @@ contrail_api_interface_address: "192.168.1.100"
 network_interface: "eth0"
 kolla_external_vip_interface: "eth0"
 
-neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180205195538-centos7-ocata"
-nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180205195538-centos7-ocata"
+neutron_opencontrail_init_image_full: "michaelhenkel/contrail-openstack-neutron-init:5.0.0-134-centos7-ocata"
+nova_compute_opencontrail_init_image_full: "michaelhenkel/contrail-openstack-neutron-init:5.0.0-134-centos7-ocata"
 
 openstack_release: "4.0.0"
 neutron_plugin_agent: "opencontrail"
@@ -97,8 +96,8 @@ container_hosts:
 Edit ip-addr, vrouter-gateway, docker registry and docker tag (CONTRAIL_VERSION)
 ```
 contrail_configuration:
-  CONTAINER_REGISTRY: opencontrailnightly
-  CONTRAIL_VERSION: master-20180205195538-centos7-ocata
+  CONTAINER_REGISTRY: michaelhenkel
+  CONTRAIL_VERSION: 5.0.0-134-centos7-ocata
   CONTROLLER_NODES: 192.168.1.100
   CLOUD_ORCHESTRATOR: openstack
   AUTH_MODE: keystone
