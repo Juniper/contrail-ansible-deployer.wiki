@@ -24,6 +24,7 @@ The steps given below assume a **Centos 7.4** base host.
     yum -y install git
     yum -y install net-tools
     yum -y install wget
+    pip install --upgrade Jinja2
 ```
 #### 1.2 This is required for "keepalived" to work:
 ```
