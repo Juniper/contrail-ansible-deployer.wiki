@@ -24,6 +24,10 @@ git clone https://github.com/ramprackash/contrail-ansible-deployer.git
 
 # 2. Configure the entries in easy_wrapper/inventory/group_vars/all.yml.
 Please make the modifications here according to your system
+```
+cd /contrail-ansible-deployer/easy_wraper/inventory/group_vars
+vi all.yml
+```
 
 ```
 orchestrator: openstack
