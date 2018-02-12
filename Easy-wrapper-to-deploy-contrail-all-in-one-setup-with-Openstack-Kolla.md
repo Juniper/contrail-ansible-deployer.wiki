@@ -22,7 +22,8 @@ Login as root to make sure passwordless access works for root login
 git clone https://github.com/ramprackash/contrail-ansible-deployer.git
 ```
 
-# 2. Configure the entries in easy_wrapper/inventory/group_vars/all.yml
+# 2. Configure the entries in easy_wrapper/inventory/group_vars/all.yml.
+Please make the modifications here according to your system
 
 ```
 orchestrator: openstack
