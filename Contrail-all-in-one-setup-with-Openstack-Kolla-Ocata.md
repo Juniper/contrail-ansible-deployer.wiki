@@ -57,8 +57,8 @@ contrail_api_interface_address: "192.168.1.100"
 network_interface: "eth0"
 kolla_external_vip_interface: "eth0"
 
-neutron_opencontrail_init_image_full: "michaelhenkel/contrail-openstack-neutron-init:5.0.0-134-centos7-ocata"
-nova_compute_opencontrail_init_image_full: "michaelhenkel/contrail-openstack-neutron-init:5.0.0-134-centos7-ocata"
+neutron_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-neutron-init:master-20180212235930-centos7-ocata"
+nova_compute_opencontrail_init_image_full: "opencontrailnightly/contrail-openstack-compute-init:master-20180212235930-centos7-ocata"
 
 openstack_release: "4.0.0"
 neutron_plugin_agent: "opencontrail"
