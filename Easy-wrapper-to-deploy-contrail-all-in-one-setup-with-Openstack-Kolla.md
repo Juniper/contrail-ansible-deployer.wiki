@@ -48,4 +48,5 @@ For a more customized configuration, please refer to [easy_wrapper/inventory/gro
   ```
   
 # Known LImitations
-
+1. For now, there is no way to specify passwords for various openstack services. Please edit "contrail-kolla-ansible/etc/kolla/passwords.yml" manually before running the "provision_contrail.sh" script.
+2. Multi-node/Multi-interface configurations have not been tested yet and are not supported at this point.
