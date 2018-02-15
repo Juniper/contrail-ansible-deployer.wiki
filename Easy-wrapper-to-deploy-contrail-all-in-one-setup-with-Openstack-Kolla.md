@@ -5,7 +5,7 @@ Deploy Kolla containers using contrail-kolla-ansible and contrail containers usi
 3. Deploy Contrail and Kolla-Ocata containers
 ```
 
-# 1. Setup base host
+## 1. Setup base host
 
 The steps given below assume a **Centos 7.4** base host
 
@@ -17,7 +17,7 @@ yum -y install git
 git clone https://github.com/ramprackash/contrail-ansible-deployer.git
 ```
 
-# 2. Configure the entries in easy_wrapper/inventory/group_vars/all.yml.
+## 2. Configure the entries in easy_wrapper/inventory/group_vars/all.yml.
 Please make the modifications here according to your requirements. The minimal configuration required to bring up an all-in-one node with openstack and contrail roles on the same node is given below:
 
 ```
@@ -41,10 +41,11 @@ contrail_config:
 
 For a more customized configuration, please refer to [easy_wrapper/inventory/group_vars/all.yml](https://github.com/Juniper/contrail-ansible-deployer/blob/master/easy_wrapper/inventory/group_vars/all.yml) for all possible configuration parameters
 
-# 3. Deploy Contrail and Kolla-Ocata containers
+## 3. Deploy Contrail and Kolla-Ocata containers
   ```
     cd contrail-ansible-deployer/easy_wrapper
     ./provision_contrail.sh
   ```
   
+# Known LImitations
 
