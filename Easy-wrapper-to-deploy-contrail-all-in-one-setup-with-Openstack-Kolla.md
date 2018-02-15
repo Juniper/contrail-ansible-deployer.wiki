@@ -21,6 +21,7 @@ git clone https://github.com/ramprackash/contrail-ansible-deployer.git
 Please make the modifications here according to your requirements. The minimal configuration required to bring up an all-in-one node with openstack and contrail roles on the same node is given below:
 
 ```
+---
 common_config:
   orchestrator: openstack
   openstack_sku: ocata
