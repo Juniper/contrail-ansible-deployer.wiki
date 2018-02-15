@@ -14,7 +14,7 @@ yum -y install git
 ```
 
 ```
-git clone https://github.com/ramprackash/contrail-ansible-deployer.git
+git clone https://github.com/Juniper/contrail-ansible-deployer.git
 ```
 
 ## 2. Configure the entries in easy_wrapper/inventory/group_vars/all.yml.
