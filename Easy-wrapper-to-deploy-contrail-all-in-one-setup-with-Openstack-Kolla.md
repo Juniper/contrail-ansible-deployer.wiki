@@ -25,6 +25,7 @@ Please make the modifications here according to your requirements. The minimal c
 common_config:
   orchestrator: openstack
   openstack_sku: ocata
+  contrail_build_tag: "master-20180210000007-centos7-ocata"
   target_nodes:
     - 192.168.1.60 ansible_connection=local
 
@@ -36,7 +37,8 @@ contrail_config:
           ntpserver: 10.84.5.100
   container_hosts_openstack:
     contrail_configuration:
-      CONTRAIL_VERSION: master-20180210000007-centos7-ocata
+      PHYSICAL_INTERFACE: eth1
+      VROUTER_GATEWAY: 192.168.1.1
                     
 ```
 
