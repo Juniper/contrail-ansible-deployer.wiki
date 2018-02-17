@@ -105,7 +105,8 @@ For a more customized configuration, please refer to [easy_wrapper/inventory/gro
   ```
   
 # Known LImitations
-1. For now, there is no way to specify passwords for various openstack services. In case you need custom passwords for open stack services, follow the steps below instead of step 3 above:
+1. There is a bug in launching multiple open stack nodes that prevent launching of the neutron_init and compute_init containers from being launched on all open stack nodes. Instead these containers are launched only on the first open stack node. So neutron_server and nova_compute containers will keep restarting. Fix is in the works. For now, restrict open stack nodes to only one.
+2. For now, there is no way to specify passwords for various openstack services. In case you need custom passwords for open stack services, follow the steps below instead of step 3 above:
   ```
     cd contrail-ansible-deployer/easy_wrapper
     ansible-playbook -i inventory/hosts playbooks/site.yml
@@ -113,4 +114,4 @@ For a more customized configuration, please refer to [easy_wrapper/inventory/gro
    
 Now, edit "contrail-kolla-ansible/etc/kolla/passwords.yml" manually before running the "provision_contrail.sh" script as given in step 3 above.
 
-2. Multi-interface configurations have not been tested yet and are not supported at this point using the easy_wrapper script. Use contrail-ansible-deployer and contrail-kolla-ansible directly to deploy multi-interface configurations until this is tested and supported with easy_wrapper interface.
+3. Multi-interface configurations have not been tested yet and are not supported at this point using the easy_wrapper script. Use contrail-ansible-deployer and contrail-kolla-ansible directly to deploy multi-interface configurations until this is tested and supported with easy_wrapper interface.
