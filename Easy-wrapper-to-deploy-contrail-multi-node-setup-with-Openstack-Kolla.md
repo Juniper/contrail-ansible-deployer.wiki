@@ -25,11 +25,37 @@ Please make the modifications here according to your requirements. The minimal c
 common_config:
   orchestrator: openstack
   openstack_sku: ocata
-  contrail_build_tag: "master-20180210000007-centos7-ocata"
-  target_nodes:
-    - 192.168.1.60 ansible_connection=local
+  contrail_build_tag: master-20180210000007-centos7-ocata
+
+kolla_config:
+  kolla_globals:
+    kolla_internal_vip_address: 192.168.1.51
+    kolla_external_vip_address: 192.168.1.51
+    kolla_external_vip_interface: eth1
+    contrail_api_interface_address: 192.168.1.52
+    network_interface: "eth1"
+  openstack_roles:
+    control:
+      - 192.168.1.51 ansible_ssh_pass=c0ntrail123
+    network:
+      - 192.168.1.51 ansible_ssh_pass=c0ntrail123
+    compute:
+      - 192.168.1.55 ansible_ssh_pass=c0ntrail123
+      - 192.168.1.56 ansible_ssh_pass=c0ntrail123
+    storage:
+      - 192.168.1.51 ansible_ssh_pass=c0ntrail123
+    monitoring:
+      - 192.168.1.51 ansible_ssh_pass=c0ntrail123
+    deployment:
+      - 192.168.1.51 ansible_ssh_pass=c0ntrail123
 
 contrail_config:
+  hosts:
+    - 192.168.1.52 ansible_ssh_pass=c0ntrail123
+    - 192.168.1.53 ansible_ssh_pass=c0ntrail123
+    - 192.168.1.54 ansible_ssh_pass=c0ntrail123
+    - 192.168.1.55 ansible_ssh_pass=c0ntrail123
+    - 192.168.1.56 ansible_ssh_pass=c0ntrail123
   contrail_all:
     CONFIGURE_VMS: true
     CONTAINER_VM_CONFIG:
@@ -37,9 +63,34 @@ contrail_config:
           ntpserver: 10.84.5.100
   container_hosts_openstack:
     contrail_configuration:
-      PHYSICAL_INTERFACE: eth1
       VROUTER_GATEWAY: 192.168.1.1
-                    
+      PHYSICIAL_INTERFACE: eth1
+    roles:
+      192.168.1.52:
+        - config_database
+        - config
+        - control
+        - webui
+        - analytics
+        - analytics_database
+      192.168.1.53:
+        - config_database
+        - config
+        - control
+        - webui
+        - analytics
+        - analytics_database
+      192.168.1.54:
+        - config_database
+        - config
+        - control
+        - webui
+        - analytics
+        - analytics_database
+      192.168.1.55:
+        - vrouter
+      192.168.1.56:
+        - vrouter
 ```
 
 For a more customized configuration, please refer to [easy_wrapper/inventory/group_vars/all.yml](https://github.com/Juniper/contrail-ansible-deployer/blob/master/easy_wrapper/inventory/group_vars/all.yml) for all possible configuration parameters
