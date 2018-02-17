@@ -44,7 +44,6 @@ kolla_config:
       - 192.168.1.51 ansible_ssh_pass=c0ntrail123
     compute:
       - 192.168.1.55 ansible_ssh_pass=c0ntrail123
-      - 192.168.1.56 ansible_ssh_pass=c0ntrail123
     storage:
       - 192.168.1.51 ansible_ssh_pass=c0ntrail123
     monitoring:
@@ -58,7 +57,6 @@ contrail_config:
     - 192.168.1.53 ansible_ssh_pass=c0ntrail123
     - 192.168.1.54 ansible_ssh_pass=c0ntrail123
     - 192.168.1.55 ansible_ssh_pass=c0ntrail123
-    - 192.168.1.56 ansible_ssh_pass=c0ntrail123
   contrail_all:
     CONFIGURE_VMS: true
     CONTAINER_VM_CONFIG:
@@ -91,8 +89,6 @@ contrail_config:
         - analytics
         - analytics_database
       192.168.1.55:
-        - vrouter
-      192.168.1.56:
         - vrouter
 ```
 
