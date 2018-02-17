@@ -64,7 +64,7 @@ contrail_config:
   container_hosts_openstack:
     contrail_configuration:
       VROUTER_GATEWAY: 192.168.1.1
-      PHYSICIAL_INTERFACE: eth1
+      PHYSICAL_INTERFACE: eth1
     roles:
       192.168.1.52:
         - config_database
