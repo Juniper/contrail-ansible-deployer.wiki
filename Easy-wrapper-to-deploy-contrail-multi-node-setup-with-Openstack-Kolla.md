@@ -17,8 +17,11 @@ yum -y install git
 git clone https://github.com/Juniper/contrail-ansible-deployer.git
 ```
 
+**Since Ansible uses ssh to connect to the target nodes, ensure that there is ssh connectivity to the target hosts from the deployment server.**
+
+
 ## 2. Configure the entries in easy_wrapper/inventory/group_vars/all.yml.
-Please make the modifications here according to your requirements. The minimal configuration required to bring up an all-in-one node with openstack and contrail roles on the same node is given below:
+Please make the modifications here according to your requirements. The minimal configuration required to bring up a multi node cluster with openstack and contrail roles as given below:
 
 ```
 ---
@@ -110,4 +113,4 @@ For a more customized configuration, please refer to [easy_wrapper/inventory/gro
    
 Now, edit "contrail-kolla-ansible/etc/kolla/passwords.yml" manually before running the "provision_contrail.sh" script as given in step 3 above.
 
-2. Multi-node/Multi-interface configurations have not been tested yet and are not supported at this point.
+2. Multi-interface configurations have not been tested yet and are not supported at this point using the easy_wrapper script. Use contrail-ansible-deployer and contrail-kolla-ansible directly to deploy multi-interface configurations until this is tested and supported with easy_wrapper interface.
