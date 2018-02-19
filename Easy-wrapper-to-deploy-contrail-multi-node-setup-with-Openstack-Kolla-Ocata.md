@@ -91,8 +91,13 @@ contrail_config:
       192.168.1.55:
         - vrouter
 ```
+Refer [here for an Openstack HA configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-for-Openstack-HA-(single-interface))
 
-For a more customized configuration, please refer to [easy_wrapper/inventory/group_vars/all.yml](https://github.com/Juniper/contrail-ansible-deployer/blob/master/easy_wrapper/inventory/group_vars/all.yml) for all possible configuration parameters
+For a more customizations, please refer to the following files for possible configuration parameters:
+
+* [easy_wrapper/inventory/group_vars/all.yml](https://github.com/Juniper/contrail-ansible-deployer/blob/master/easy_wrapper/inventory/group_vars/all.yml)
+* [All possible parameters under the "contrail_config" section](https://github.com/Juniper/contrail-container-builder/blob/c293ca2a755710d95406c0f1c7468feccb4b2661/containers/base/common.sh)
+* [All possible parameters under the "kolla_globals" section](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/ansible/group_vars/all.yml)
 
 ## 3. Deploy Contrail and Kolla-Ocata containers
   ```
