@@ -91,7 +91,7 @@ contrail_config:
       192.168.1.55:
         - vrouter
 ```
-Refer [here for an Openstack HA configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-for-Openstack-HA-(single-interface))
+Refer [here for an Openstack HA configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Easy-Wrapper-Configuration-for-Openstack-HA-(single-interface))
 
 For a more customizations, please refer to the following files for possible configuration parameters:
 
