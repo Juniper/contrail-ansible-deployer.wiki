@@ -103,33 +103,8 @@ kolla_config:
     enable_haproxy: "yes"
 ```
 
-#### 3.3 Create/update contrail container hosts ~/contrail-ansible-deployer/inventory/group_vars/container_hosts.yml
-Edit ip-addr, vrouter-gateway, docker registry and docker tag (CONTRAIL_VERSION)
-```
-contrail_configuration:
-  CONTAINER_REGISTRY: michaelhenkel
-  CONTRAIL_VERSION: 5.0.0-134-centos7-ocata
-  CONTROLLER_NODES: 192.168.1.100
-  CLOUD_ORCHESTRATOR: openstack
-  AUTH_MODE: keystone
-  KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
-  KEYSTONE_AUTH_HOST: 192.168.1.100
-  KEYSTONE_AUTH_URL_VERSION: "/v3"
-  RABBITMQ_NODE_PORT: 5673
-  PHYSICAL_INTERFACE: eth0
-  VROUTER_GATEWAY: 192.168.1.254
-roles:
-  192.168.1.100:
-    config_database:
-    config:
-    control:
-    webui:
-    analytics:
-    analytics_database:
-    vrouter:
 
-```
-*Note:
+**Notes:**
 1. Provider configuration refers to the cloud provider where the contrail cluster is going to be hosted. For bare metal servers, the provider will be "bms".
 2. Refer [here fore more details about fields in this file](https://github.com/Juniper/contrail-ansible-deployer/blob/master/README_v2.md)
 3. Refer to the following files to know about what fields can be customized under the "kolla_globals" section for the open stack services:
