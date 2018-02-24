@@ -133,7 +133,7 @@ roles:
 1. Provider configuration refers to the cloud provider where the contrail cluster is going to be hosted. For bare metal servers, the provider will be "bms".
 2. Refer [here fore more details about fields in this file](https://github.com/Juniper/contrail-ansible-deployer/blob/master/README_v2.md)
 3. Refer to the following files to know about what fields can be customized under the "kolla_globals" section for the open stack services:
-    [Kolla Globals File](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/etc/kolla/globals.yml)
+    [Kolla Globals File](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/etc/kolla/globals.yml.original)
     [More Kolla Configs](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/ansible/group_vars/all.yml)
 
 #### 3.4 Install Contrail and Kolla requirements    
