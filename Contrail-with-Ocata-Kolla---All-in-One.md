@@ -57,50 +57,18 @@ instances:
       openstack_storage:
       openstack_monitoring:
       openstack_compute:
-  bms2:
-    provider: bms
-    ip: 192.168.1.52
-    roles:
-      config_database:
-      config:
-      control:
-      analytics_database:
-      analytics:
-      webui:
-      vrouter:
-      openstack_control:
-      openstack_network:
-      openstack_storage:
-      openstack_monitoring:
-      openstack_compute:
-  bms3:
-    provider: bms
-    ip: 192.168.1.53
-    roles:
-      config_database:
-      config:
-      control:
-      analytics_database:
-      analytics:
-      webui:
-      vrouter:
-      openstack_control:
-      openstack_network:
-      openstack_storage:
-      openstack_monitoring:
-      openstack_compute:
 contrail_configuration:
-  CONTAINER_REGISTRY: opencontrailnightly
-  CONTRAIL_VERSION: latest
-  CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: 192.168.10.1
+  RABBITMQ_NODE_PORT: 5673
   PHYSICAL_INTERFACE: eth2
+  AUTH_MODE: keystone
+  KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
+  KEYSTONE_AUTH_HOST: 192.168.1.51
+  KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
   kolla_globals:
-    kolla_internal_vip_address: 192.168.1.160
-    contrail_api_interface_address: 192.168.1.60
-    network_interface: "eth1"
-    enable_haproxy: "yes"
+    network_interface: eth1
+    enable_haproxy: no
 ```
 
 
