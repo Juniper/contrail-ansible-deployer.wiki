@@ -75,6 +75,8 @@ kolla_config:
 *    [More Kolla Configs](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/ansible/group_vars/all.yml)
 
 #### 1.4 Install Contrail and Kolla requirements    
+
+The following playbook installs packages on the deployer host as well as the target host required to bring up the kolla and contrail containers. 
     
 ```
 ansible-playbook -i inventory/ playbooks/configure_instances.yml
