@@ -58,6 +58,7 @@ instances:
       openstack_monitoring:
       openstack_compute:
 contrail_configuration:
+  CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: 192.168.10.1
   RABBITMQ_NODE_PORT: 5673
   PHYSICAL_INTERFACE: eth2
