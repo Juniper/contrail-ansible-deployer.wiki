@@ -84,7 +84,7 @@ ansible-playbook -i inventory/ playbooks/configure_instances.yml
 # 4. Deploy contrail and kolla containers
 
 ```
-ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/configure_instances.yml
+ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yml
 
 ```
 
