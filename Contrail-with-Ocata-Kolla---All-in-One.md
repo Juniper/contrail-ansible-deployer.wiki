@@ -3,35 +3,29 @@
 Deploy Kolla containers using contrail-kolla-ansible and contrail containers using contrail-ansible-deployer
 ```
 1. Setup base host
-2. Setup Kolla
-3. Setup Contrail
-4. Deploy Kolla containers
-5. Deploy Contrail containers
+2. Deploy Openstack (kolla) and Contrail containers
 ```
 
 # 1. Setup base host
 
 The steps given below assume a **Centos 7.4** base host. 
 
-#### 1.1 Install Ansible 2.3 
-(centos by default will install 2.4 which does not work with kolla playbooks). Also the kolla playbooks require version 2.8 or greater of the jinja2 library. So make sure ansible and jinja2 are installed from the centos-release-openstack-ocata repositories.
+#### 1.1 Install Ansible 
+
 ```
 yum -y install epel-release
-yum -y remove python-jinja2
-yum -y install centos-release-openstack-ocata
-yum -y install ansible-2.3.1.0
+yum -y install ansible
 ```
 
-# 2. Contrail preparation
+#### 1.2 Clone contrail-ansible-deployer
 
-#### 2.1 Get contrail-ansible-deployer
 ```
 cd
 git clone http://github.com/Juniper/contrail-ansible-deployer
 cd contrail-ansible-deployer
 ```
 
-#### 2.2 Configure necessary parameters config/instances.yaml under appropriate parameters
+#### 1.3 Configure necessary parameters config/instances.yaml under appropriate parameters
 
 ```
 provider_config:
@@ -80,8 +74,8 @@ kolla_config:
 *    [Kolla Globals File](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/etc/kolla/globals.yml.original)
 *    [More Kolla Configs](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/ansible/group_vars/all.yml)
 
-#### 3.4 Install Contrail and Kolla requirements    
-It is important to specify a working ntp server.    
+#### 1.4 Install Contrail and Kolla requirements    
+    
 ```
 ansible-playbook -i inventory/ playbooks/configure_instances.yml
 ```
@@ -94,14 +88,14 @@ ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/configure_ins
 
 ```
 
-# 5. Run openstack commands
+#### 4.1 Run openstack commands
 ```
 source /etc/kolla/admin-openrc.sh
 openstack network list
 openstack image list
 ```
 
-# 9. Test your setup with VM to VM ping
+#### 4.2 Test your setup with VM to VM ping
 ```
 source /etc/kolla/admin-openrc.sh
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
