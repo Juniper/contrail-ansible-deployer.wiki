@@ -90,14 +90,17 @@ ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contr
 
 ```
 
-#### 4.1 Run openstack commands
+# 5 Run openstack commands
+
+#### 5.1 Install open stack clients
+
+
 ```
-source /etc/kolla/admin-openrc.sh
-openstack network list
-openstack image list
+yum install -y gcc python-devel
+pip install python-openstackclient
 ```
 
-#### 4.2 Test your setup with VM to VM ping
+#### 5.2 Test your setup with VM to VM ping
 ```
 source /etc/kolla/admin-openrc.sh
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
