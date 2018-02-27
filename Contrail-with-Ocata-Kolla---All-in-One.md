@@ -1,6 +1,6 @@
-# Instructions for installing Contrail Micro Services with Kolla
 
-Deploy Kolla containers using contrail-kolla-ansible and contrail containers using contrail-ansible-deployer
+Deploying Kolla containers using contrail-kolla-ansible and contrail containers using contrail-ansible-deployer involves the following broad steps:
+
 ```
 1. Setup base host
 2. Deploy Openstack (kolla) and Contrail containers
@@ -89,16 +89,16 @@ ansible-playbook -i inventory/ playbooks/configure_instances.yml
 ```
 
 
-# 4. Deploy contrail and kolla containers
+# 2. Deploy contrail and kolla containers
 
 ```
 ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yml
 
 ```
 
-# 5 Run openstack commands
+# 3 Run openstack commands
 
-#### 5.1 Install open stack clients
+#### 3.1 Install open stack clients
 
 
 ```
@@ -106,7 +106,7 @@ yum install -y gcc python-devel
 pip install python-openstackclient
 ```
 
-#### 5.2 Test your setup with VM to VM ping
+#### 3.2 Test your setup with VM to VM ping
 ```
 source /etc/kolla/admin-openrc.sh
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
@@ -122,4 +122,4 @@ openstack server create --flavor m1.tiny --image cirros2 --nic net-id=${NET_ID} 
 # Known LImitations
 1. For now, there is no way to specify passwords for various openstack services. In case you need custom passwords for open stack services, follow the steps below instead of step 4 above (just after running the configure_instances.yml playbook). The contrail-kolla-ansible repo would have been checked out at the same folder where contrail-ansible-deployer repo is present.
     
-    Edit "contrail-kolla-ansible/etc/kolla/passwords.yml" manually before running the "install_contrail.yml" playbook as given in [section 4](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Ocata-Kolla---All-in-One#4-deploy-contrail-and-kolla-containers) above.
+    Edit "contrail-kolla-ansible/etc/kolla/passwords.yml" manually before running the "install_contrail.yml" playbook as given in [section 4](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Ocata-Kolla---All-in-One#1.5-deploy-contrail-and-kolla-containers) above.
