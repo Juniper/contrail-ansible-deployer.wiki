@@ -13,8 +13,8 @@ The steps given below assume a **Centos 7.4** base host.
 #### 1.1 Install Ansible 
 
 ```
-yum -y install epel-release
-yum -y install ansible
+yum -y install epel-release 
+yum -y ansible
 ```
 
 #### 1.2 Clone contrail-ansible-deployer
@@ -52,6 +52,8 @@ instances:
       openstack_monitoring:
       openstack_compute:
 contrail_configuration:
+  CONTAINER_REGISTRY: opencontrailnightly
+  CONTRAIL_VERSION: master-centos7-ocata-bld-5
   CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: 192.168.10.1
   RABBITMQ_NODE_PORT: 5673
@@ -74,6 +76,9 @@ kolla_config:
 *    [Kolla Globals File](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/etc/kolla/globals.yml.original)
 *    [More Kolla Configs](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/ansible/group_vars/all.yml)
 *    [Contrail Configuration Parameters](https://github.com/Juniper/contrail-container-builder/blob/master/containers/base/common.sh)
+4. CONTAINER_REGISTRY can be set to your local docker registry if you are building your own containers. If not specified, it will try to pull the containers from docker hub.
+   If a custom registry is specified, please note that you will have to specify the same registry under kolla_globals as "contrail_docker_registry". This is not automatically derived for now and will be done in a later code change.
+5. CONTRAIL_VERSION, if not specified, will default to the "latest" tag. If you like a specific version from nightly builds, you can specify one of the tags found [here](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
 
 #### 1.4 Install Contrail and Kolla requirements    
 
