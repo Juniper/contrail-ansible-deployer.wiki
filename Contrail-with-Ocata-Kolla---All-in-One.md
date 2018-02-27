@@ -113,3 +113,8 @@ NET_ID=`openstack network list | grep testvn | awk -F '|' '{print $2}' | tr -d '
 openstack server create --flavor m1.tiny --image cirros2 --nic net-id=${NET_ID} test_vm1
 openstack server create --flavor m1.tiny --image cirros2 --nic net-id=${NET_ID} test_vm2
 ```
+
+# Known LImitations
+1. For now, there is no way to specify passwords for various openstack services. In case you need custom passwords for open stack services, follow the steps below instead of step 4 above (just after running the configure_instances.yml playbook). The contrail-kolla-ansible repo would have been checked out at the same folder where contrail-ansible-deployer repo is present.
+
+Edit "contrail-kolla-ansible/etc/kolla/passwords.yml" manually before running the "install_contrail.yml" playbook as given in section 4 above.
