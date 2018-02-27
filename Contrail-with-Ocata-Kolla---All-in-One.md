@@ -100,6 +100,7 @@ ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contr
 
 #### 3.1 Install open stack clients
 
+The open stack clients were previously being automatically installed as part of the playbook run. But some dependent python libraries brought in as part of installing python docker compose libraries which now conflict with installing the python-openstackclients from Yum repos. The other option to get the python-openstackclient packages is installing through "pip" repos. But installing these pip packages can cause Ansible executable to crash because libraries being used by Ansible will also get changed. So the clients need to be installed manually using pip.
 
 ```
 yum install -y gcc python-devel
