@@ -4,13 +4,13 @@ Contrail, in release 5.0, introduces the micro services architecture for deployi
 
 # Entrypoint
 
-Contrail containers have entrypoint, that is set. This provides the required configuration for the application and registers the application and some services with contrail-config.
+Contrail containers have entrypoint that is set in the image. This provides the required configuration for the application and registers the application and some services with contrail-config.
 
-There is also a command (CMD), which runs the command to start the application. This application is the identifiable as the respective docker container. Running state of the application determines the state of docker container.
+There is also a command (CMD), which runs the command to start the application. This application is identified as the respective docker container. Running state of the application determines the state of docker container.
 
 # Packages
 
-Contrail source is made of python modules and binaries (C++). Python modules are packaged with the source code since it is part of opencontrail, open source software, [licensed](https://github.com/Juniper/contrail-controller/blob/master/LICENSE) under Apache 2.0. The binaries are packages along with the dependent libraries.
+Contrail source is made of python modules and binaries (C++). Python modules are packaged with the source code since it is part of opencontrail, open source software, [licensed](https://github.com/Juniper/contrail-controller/blob/master/LICENSE) under Apache 2.0. The binaries are packaged along with the dependent libraries.
 
 List of contrail components that are python sources:
 
@@ -51,18 +51,18 @@ There is a way to debug the programming logic of the contrail source code in an 
 
 Contrail components that are python modules can be debugged by using "python pdb". Here is one of the option that developers can use:
 
-1-> Look at the contrail logs 
-2-> Get a high level understanding of the code flow for a given problematic scenario
-3-> Understand the code path
-4-> Enter the docker container to access the contrail component
-5-> In the respective contrail container, go to the source code under /usr/lib/python2.7/<site/dist>-packages/<contrail-python-module>
-6-> Edit the file and add the following lines:
-           import pdb; pdb.set_trace()
-7-> Exit the container
-8-> Restart the docker container
-9-> Attach to the docker container
-10-> Get the pdb shell 
-11-> Debug the source code. 
+1-> Look at the contrail logs<br />
+2-> Get a high level understanding of the code flow for a given problematic scenario<br />
+3-> Understand the code path<br />
+4-> Enter the docker container to access the contrail component<br />
+5-> In the respective contrail container, go to the source code under "/usr/lib/python2.7/(site/dist)-packages/(contrail-python-module)"<br />
+6-> Edit the file and add the following lines:<br />
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;import pdb; pdb.set_trace()<br />
+7-> Exit the container<br />
+8-> Restart the docker container<br />
+9-> Attach to the docker container<br />
+10-> Get the pdb shell<br />
+11-> Debug the source code.<br /> 
 
 Example:  
 
