@@ -1,1 +1,1 @@
-[Contrail-Openstack all-in-one](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-all-in-one-setup-with-Openstack-Kolla-Ocata)
+[Contrail-Openstack all-in-one](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Ocata-Kolla---All-in-One)
