@@ -119,7 +119,9 @@ openstack server create --flavor m1.tiny --image cirros2 --nic net-id=${NET_ID} 
 openstack server create --flavor m1.tiny --image cirros2 --nic net-id=${NET_ID} test_vm2
 ```
 
-# Known LImitations
+# Known Limitations
 1. For now, there is no way to specify passwords for various openstack services. In case you need custom passwords for open stack services, follow the steps below instead of step 4 above (just after running the configure_instances.yml playbook). The contrail-kolla-ansible repo would have been checked out at the same folder where contrail-ansible-deployer repo is present.
     
     Edit "contrail-kolla-ansible/etc/kolla/passwords.yml" manually before running the "install_contrail.yml" playbook as given in [section 2](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Ocata-Kolla---All-in-One#2-deploy-contrail-and-kolla-containers) above.
+
+2. For multi-node deployments, there is a bug in kolla-ansible that will cause provisioning to fail. Fix for this bug is in the works. Track [the bug here](https://bugs.launchpad.net/juniperopenstack/+bug/1750068) to know current status.
