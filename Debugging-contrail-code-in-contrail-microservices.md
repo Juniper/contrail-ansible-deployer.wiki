@@ -15,33 +15,33 @@ Contrail source is made of python modules and binaries (C++). Python modules are
 List of contrail components that are python sources:
 
 1-> Controller
-       a. contrail-api
-       b. contrail-svc-monitor
-       c. contrail-schema
-       d. contrail-device-manager
+       * a. contrail-api
+       * b. contrail-svc-monitor
+       * c. contrail-schema
+       * d. contrail-device-manager
 
 2-> Node manager
-       a. contrailconfig_nodemgr
-       b. contrailconfigdatabase_nodemgr
-       c. contrailcontrol_nodemgr
-       d. contrailanalytics_nodemgr
-       e. contrailvrouter_nodemgr
+       * a. contrailconfig_nodemgr
+       * b. contrailconfigdatabase_nodemgr
+       * c. contrailcontrol_nodemgr
+       * d. contrailanalytics_nodemgr
+       * e. contrailvrouter_nodemgr
 
 3-> Analytics
-       a. alarm-gen
-       b. contrail-analytics-api
-       c. contrail-snmp-collector
-       d. contrail-topology
+       * a. alarm-gen
+       * b. contrail-analytics-api
+       * c. contrail-snmp-collector
+       * d. contrail-topology
        
 List of contrail components that are C++ sources, deployed with dependent libraries that are dynamically linked.
 
 1-> Controller
-       a. contrail-control
-       b. contrail-dns
-       c. contrail-named
+       * a. contrail-control
+       * b. contrail-dns
+       * c. contrail-named
 
 2-> Vrouter
-       a. contrail-vrouter-agent
+       * a. contrail-vrouter-agent
 
 # Source code debugging of contrail
 
