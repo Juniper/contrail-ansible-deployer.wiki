@@ -14,7 +14,7 @@ The steps given below assume a **Centos 7.4** base host.
 
 ```
 yum -y install epel-release 
-yum -y ansible
+yum -y install git ansible
 ```
 
 #### 1.2 Clone contrail-ansible-deployer
