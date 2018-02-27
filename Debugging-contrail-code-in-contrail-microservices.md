@@ -14,34 +14,34 @@ Contrail source is made of python modules and binaries (C++). Python modules are
 
 List of contrail components that are python sources:
 
-1-> Controller
-       * a. contrail-api
-       * b. contrail-svc-monitor
-       * c. contrail-schema
-       * d. contrail-device-manager
+1-> Controller <br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. contrail-api <br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. contrail-svc-monitor<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. contrail-schema<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d. contrail-device-manager<br />
 
-2-> Node manager
-       * a. contrailconfig_nodemgr
-       * b. contrailconfigdatabase_nodemgr
-       * c. contrailcontrol_nodemgr
-       * d. contrailanalytics_nodemgr
-       * e. contrailvrouter_nodemgr
+2-> Node manager<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. contrailconfig_nodemgr<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. contrailconfigdatabase_nodemgr<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. contrailcontrol_nodemgr<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d. contrailanalytics_nodemgr<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e. contrailvrouter_nodemgr<br />
 
-3-> Analytics
-       * a. alarm-gen
-       * b. contrail-analytics-api
-       * c. contrail-snmp-collector
-       * d. contrail-topology
+3-> Analytics<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. alarm-gen<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. contrail-analytics-api<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. contrail-snmp-collector<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d. contrail-topology<br />
        
 List of contrail components that are C++ sources, deployed with dependent libraries that are dynamically linked.
 
-1-> Controller
-       * a. contrail-control
-       * b. contrail-dns
-       * c. contrail-named
+1-> Controller<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. contrail-control<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b. contrail-dns<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c. contrail-named<br />
 
-2-> Vrouter
-       * a. contrail-vrouter-agent
+2-> Vrouter<br />
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a. contrail-vrouter-agent<br />
 
 # Source code debugging of contrail
 
