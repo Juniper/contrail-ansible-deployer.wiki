@@ -1,5 +1,4 @@
-For this config to work, the following two reviews need to be merged or make sure these changes are patched into the contrail-ansible-deployer code:
-* [Review #40179](https://review.opencontrail.org/#/c/40179/)
+For this config to work, the following review need to be merged or make sure these changes are patched into the contrail-ansible-deployer code:
 * [Review #40187](https://review.opencontrail.org/#/c/40187/)
 
 ```
