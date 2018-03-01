@@ -46,11 +46,7 @@ instances:
       analytics:
       webui:
       vrouter:
-      openstack_control:
-      openstack_network:
-      openstack_storage:
-      openstack_monitoring:
-      openstack_compute:
+      openstack:
 contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: master-centos7-ocata-bld-5
