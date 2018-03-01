@@ -10,26 +10,17 @@ instances:
     provider: bms
     ip: 192.168.1.51
     roles:
-      openstack_control:
-      openstack_network:
-      openstack_storage:
-      openstack_monitoring:
+      openstack:
   centos2:
     provider: bms
     ip: 192.168.1.52
     roles:
-      openstack_control:
-      openstack_network:
-      openstack_storage:
-      openstack_monitoring:
+      openstack:
   centos3:
     provider: bms
     ip: 192.168.1.53
     roles:
-      openstack_control:
-      openstack_network:
-      openstack_storage:
-      openstack_monitoring:
+      openstack:
   centos4:                                                       
     provider: bms
     ip: 192.168.1.54
@@ -75,8 +66,8 @@ contrail_configuration:
   CONTROLLER_NODES: 192.168.1.54,192.168.1.55,192.168.1.56
   CLOUD_ORCHESTRATOR: openstack
   RABBITMQ_NODE_PORT: 5673
-  VROUTER_GATEWAY: 192.168.10.1
-  PHYSICAL_INTERFACE: eth2
+  VROUTER_GATEWAY: 192.168.1.1
+  PHYSICAL_INTERFACE: eth1
   IPFABRIC_SERVICE_IP: 192.168.1.160
   KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
   KEYSTONE_AUTH_HOST: 192.168.1.160
