@@ -27,10 +27,9 @@ cd contrail-ansible-deployer
 
 #### 1.3 Configure necessary parameters config/instances.yaml under appropriate parameters
 
-The minimal configuration given below is for a single node all-in-one single interface configuration. 
+Here's minimal configuration for single node, single interface all-in-one cluster. 
 
-* [Click here for multi-node multi-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface))
-* [Click here for multi-node single-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(single-interface))
+
 ```
 provider_config:
   bms:
@@ -79,6 +78,9 @@ kolla_config:
 4. CONTAINER_REGISTRY can be set to your local docker registry if you are building your own containers. If not specified, it will try to pull the containers from docker hub.
    If a custom registry is specified, please note that you will have to specify the same registry under kolla_globals as "contrail_docker_registry". This is not automatically derived for now and will be done in a later code change.
 5. CONTRAIL_VERSION, if not specified, will default to the "latest" tag. If you like a specific version from nightly builds, you can specify one of the tags found [here](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
+
+* [Click here for multi-node multi-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface))
+* [Click here for multi-node single-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(single-interface))
 
 #### 1.4 Install Contrail and Kolla requirements    
 
