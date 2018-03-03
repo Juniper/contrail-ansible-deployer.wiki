@@ -27,6 +27,10 @@ cd contrail-ansible-deployer
 
 #### 1.3 Configure necessary parameters config/instances.yaml under appropriate parameters
 
+The minimal configuration given below is for a single node all-in-one single interface configuration. 
+
+* [Click here for multi-node multi-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface))
+* [Click here for multi-node single-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(single-interface))
 ```
 provider_config:
   bms:
@@ -51,9 +55,9 @@ contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: master-centos7-ocata-bld-5
   CLOUD_ORCHESTRATOR: openstack
-  VROUTER_GATEWAY: 192.168.10.1
+  VROUTER_GATEWAY: 192.168.1.1
   RABBITMQ_NODE_PORT: 5673
-  PHYSICAL_INTERFACE: eth2
+  PHYSICAL_INTERFACE: eth1
   AUTH_MODE: keystone
   KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
   KEYSTONE_AUTH_HOST: 192.168.1.51
