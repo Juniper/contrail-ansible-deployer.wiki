@@ -58,13 +58,14 @@ contrail_configuration:
   RABBITMQ_NODE_PORT: 5673
   PHYSICAL_INTERFACE: eth1
   AUTH_MODE: keystone
-  KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
   KEYSTONE_AUTH_HOST: 192.168.1.51
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
   kolla_globals:
     network_interface: eth1
     enable_haproxy: no
+  kolla_passwords:
+    keystone_admin_password: c0ntrail123
 ```
 
 
@@ -78,7 +79,7 @@ kolla_config:
 4. CONTAINER_REGISTRY can be set to your local docker registry if you are building your own containers. If not specified, it will try to pull the containers from docker hub.
    If a custom registry is specified, please note that you will have to specify the same registry under kolla_globals as "contrail_docker_registry". This is not automatically derived for now and will be done in a later code change.
 5. CONTRAIL_VERSION, if not specified, will default to the "latest" tag. If you like a specific version from nightly builds, you can specify one of the tags found [here](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
-
+6. Sample configurations for some other scenarios
 * [Click here for multi-node multi-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface))
 * [Click here for multi-node single-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(single-interface))
 
