@@ -63,6 +63,7 @@ contrail_configuration:
 kolla_config:
   kolla_globals:
     network_interface: eth1
+    kolla_internal_vip_address: 192.168.1.51
     enable_haproxy: no
   kolla_passwords:
     keystone_admin_password: c0ntrail123
