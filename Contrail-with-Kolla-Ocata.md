@@ -110,6 +110,7 @@ The open stack clients were previously being automatically installed as part of 
 ```
 yum install -y gcc python-devel
 pip install python-openstackclient
+pip install python-ironicclient
 ```
 
 #### 3.2 Test your setup with VM to VM ping
