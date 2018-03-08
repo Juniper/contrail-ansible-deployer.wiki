@@ -8,7 +8,7 @@
    [root@a6s14 contrail-ansible-deployer]# 
    ```
 
-   **Resolution:** Please run the below command first before running the install_contrail play
+   **Resolution:** Please run the command below first before running the install_contrail play
    ```
    ansible-playbook -i inventory/ playbooks/configure_instances.yml
    ```
