@@ -1,5 +1,4 @@
-For this config to work, the following review need to be merged or make sure these changes are patched into the contrail-ansible-deployer code:
-* [Review #40187](https://review.opencontrail.org/#/c/40187/)
+_**NOTE:**_ If you have host-specific parameters, for example, if your interface names are different on each host, you could specify them under each role (see below). The more specific setting will take precedence. For example, if there was no "network_interface" setting under role "openstack" for bms1, then it will take "eth2" from the global variable, but since there is a setting under bms1->openstack section, it will take eno1.
 
 ```
 provider_config:
@@ -14,11 +13,13 @@ instances:
     ip: 192.168.1.51
     roles:
       openstack:
+        network_interface: eno1
   bms2:
     provider: bms
     ip: 192.168.1.52
     roles:
       openstack:
+        network_interface: bond0
   bms3:
     provider: bms
     ip: 192.168.1.53
@@ -59,6 +60,8 @@ instances:
     ip: 192.168.1.57
     roles:
       vrouter:
+        PHYSICAL_INTERFACE: eno1
+        network_interface: eno1
   bms8:
     provider: bms
     ip: 192.168.1.58
