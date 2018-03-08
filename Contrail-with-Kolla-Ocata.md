@@ -84,6 +84,7 @@ kolla_config:
 6. Sample configurations for some other scenarios
 * [Click here for multi-node multi-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface))
 * [Click here for multi-node single-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(single-interface))
+7. If there are host specific values that need to be given per host (for example, if the names of the interfaces used for "network_interface" are different on the servers in your cluster), then refer to the [example here](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface)) to know about how to specify this.
 
 #### 1.4 Install Contrail and Kolla requirements    
 
