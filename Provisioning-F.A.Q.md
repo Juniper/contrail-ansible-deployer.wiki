@@ -25,3 +25,7 @@
    ```
 
    **Resolution:** Check if you have specified the right values for "network_interface" under "kolla_globals" section in your instances.yaml file. This interface must have an IP address.
+
+3. How to specify host specific parameters (for example, the interface names are different for the different servers in the cluster)?
+
+   **Resolution:** Check [the example here](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface)).
