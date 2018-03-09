@@ -19,6 +19,6 @@ A similar procedure exists for a setup where functions run directly on BMS, or o
 
 The server is installed with Centos 7.4, and the following packages:
 
-`yum install -y epel-release
+```yum install -y epel-release
  yum install -y python-urllib3 libguestfs-tools libvirt-python virt-install libvirt git ansible python-pip
-service libvirtd start`
+service libvirtd start``
