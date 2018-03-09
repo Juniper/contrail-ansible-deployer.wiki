@@ -116,8 +116,23 @@ kolla_config:
     keystone_admin_password: c0ntrail123
 ```
 
-Here is an instances.yaml example for a server with one NIC, whose IP address is 10.87.64.25:
+## Deploying the Cluster
+
+Before starting the deployment, make sure you have this fix: https://review.opencontrail.org/#/c/40460/
+
+The deployment takes just three steps:
 
 ```
-provider_config:
+ansible-playbook -i inventory/ playbooks/provision_instances.yaml
+ansible-playbook -i inventory/ playbooks/configure_instances.yaml
+ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yaml
+```
+***TIP***: Empty the /rooot/.ssh/known_hosts if you need to redeploy.
+
+## Launching & Interconnecting Tenant PODs and VMs
+
+The deployment takes just three steps:
+
+
+
 
