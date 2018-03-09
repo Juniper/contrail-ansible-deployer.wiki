@@ -5,6 +5,8 @@ This document contains instructions to deploy a Contrail cluster that interconne
 * VMs orchestrated by Openstack
 * PODs orchestrated by Kubernetes
 
+The scripts also deploy Openstack and Kubernetes functions from scratch.
+
 ## Requirements
 
 The example setup consists of a single bare metal server with KVM. After deployment with the instructions in its page, the server ends up running three base VMs:
