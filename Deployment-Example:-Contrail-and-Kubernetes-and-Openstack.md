@@ -13,7 +13,7 @@ Each VM has the following resources:
 `vram: 16000`
 `vdisk: 100G`
 
-**NOTE**: This is just an example deployment for simple test purposes. It is NOT a sizing recommendation. VMs with more resources result in a faster deployment.
+**NOTE**: This is just an example deployment for simple test purposes. It is NOT a sizing recommendation or specification.
 
 A similar procedure exists for a setup where functions run directly on BMS, or on public cloud infrastructure (AWS, GCP, Azure). The corresponding examples will be added.
 
@@ -36,7 +36,7 @@ cd contrail-ansible-deployer
 vi config/instances.yaml
 ```
 
-Here is an instances.yaml example for a server with one NIC, whose IP address is 10.87.64.25:
+Here is an instances.yaml example for a server with one NIC, whose IP address is 172.16.10.1:
 
 ```
 provider_config:
@@ -53,13 +53,13 @@ provider_config:
     subnet_prefix: 192.168.122.0
     subnet_netmask: 255.255.255.0
     gateway: 192.168.122.1
-    nameserver: 10.84.5.100
+    nameserver: 172.16.10.100
     ntpserver: 192.168.122.1
     domainsuffix: local
 instances:
   kvm1:
     provider: kvm
-    host: 10.87.64.23
+    host: 172.16.10.1
     bridge: default
     ip: 192.168.122.100
     roles:
@@ -76,7 +76,7 @@ instances:
         openstack_monitoring:
   kvm2:
     provider: kvm
-    host: 10.87.64.23
+    host: 172.16.10.1
     bridge: default
     ip: 192.168.122.101
     roles:
@@ -85,7 +85,7 @@ instances:
         k8s_node:
   kvm3:
     provider: kvm
-    host: 10.87.64.23
+    host: 172.16.10.1
     bridge: default
     ip: 192.168.122.102
     roles:
@@ -127,12 +127,40 @@ ansible-playbook -i inventory/ playbooks/provision_instances.yaml
 ansible-playbook -i inventory/ playbooks/configure_instances.yaml
 ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yaml
 ```
-***TIP***: Empty the /rooot/.ssh/known_hosts if you need to redeploy.
+***TIP***: Empty the /root/.ssh/known_hosts if you need to redeploy.
+
+You can SSH from the server to the three VMs 192.168.122.10x (x=0,1,2), with credentials root/c0ntrail123 .
+
+You should also be able to connect to the Contrail webUI, in two steps:
+
+1. From your computer terminal, create SSH forwarding tunnel. Assuming the IP addresses in the example:
+
+`spawn ssh -L 8143:192.168.122.100:8143 root@172.16.10.1`
+
+2. At your web browser, connect to URL http://localhost:8143 , user admin , password c0ntrail123 . There is currently an issue by which you may need to refresh the browser after authentication.
+
+### Working around a current provisioning issue (to be fixed):
+
+On the webUI
+
+Create 
+kubectl get pods -n kube-system | grep kube-dns | awk '{print $1}' | xargs kubectl delete -n kube-system pod
 
 ## Launching & Interconnecting Tenant PODs and VMs
 
+*** UNDER CONSTRUCTION FROM HERE ON ***
+
+
+
+
 The deployment takes just three steps:
 
-
-
+yum install -y gcc python-devel wget
+pip install python-openstackclient
+source /etc/kolla/admin-openrc.sh
+wget http://download.cirros-cloud.net/0.3.2/cirros-0.3.2-x86_64-disk.img
+glance image-create --name cirros --file cirros-0.3.2-x86_64-disk.img --visibility public --disk-format qcow2 --container-format bare
+nova flavor-create m1.tiny auto 512 1 1
+nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM1
+nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM2
 
