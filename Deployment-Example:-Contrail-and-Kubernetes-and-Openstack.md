@@ -118,7 +118,7 @@ kolla_config:
 
 ## Deploying the Cluster
 
-Before starting the deployment, make sure you have this fix: https://review.opencontrail.org/#/c/40460/
+Before starting the deployment, make sure you have this fix applied: https://review.opencontrail.org/#/c/40460/
 
 The deployment takes just three steps:
 
@@ -129,9 +129,9 @@ ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contr
 ```
 ***TIP***: Empty the /root/.ssh/known_hosts if you need to redeploy.
 
-You can SSH from the server to the three VMs 192.168.122.10x (x=0,1,2), with credentials root/c0ntrail123 .
+After the first step completes you can SSH from the server to the three VMs 192.168.122.10x (x=0,1,2), with credentials root/c0ntrail123 .
 
-You should also be able to connect to the Contrail webUI, in two steps:
+At the end of the procedure you should also be able to connect to the Contrail webUI, in two steps:
 
 1. From your computer terminal, create SSH forwarding tunnel. Assuming the IP addresses in the example:
 
@@ -141,19 +141,15 @@ You should also be able to connect to the Contrail webUI, in two steps:
 
 ### Working around a current provisioning issue (to be fixed):
 
-On the webUI
+* On the webUI, go to Configure > Networking > Ports > default-domain > default-project
+* Edit the vhost0 interfaces and under Advanced Options uncheck Packet Mode.
+* Restart the kube-dns PODs:
 
-Create 
-kubectl get pods -n kube-system | grep kube-dns | awk '{print $1}' | xargs kubectl delete -n kube-system pod
+`kubectl get pods -n kube-system | grep kube-dns | awk '{print $1}' | xargs kubectl delete -n kube-system pod`
 
 ## Launching & Interconnecting Tenant PODs and VMs
 
 *** UNDER CONSTRUCTION FROM HERE ON ***
-
-
-
-
-The deployment takes just three steps:
 
 yum install -y gcc python-devel wget
 pip install python-openstackclient
