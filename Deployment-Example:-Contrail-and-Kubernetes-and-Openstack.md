@@ -132,9 +132,9 @@ Before starting the deployment, make sure you have this fix applied: https://rev
 The deployment takes just three steps:
 
 ```
-ansible-playbook -i inventory/ playbooks/provision_instances.yaml
-ansible-playbook -i inventory/ playbooks/configure_instances.yaml
-ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yaml
+ansible-playbook -i inventory/ playbooks/provision_instances.yml
+ansible-playbook -i inventory/ playbooks/configure_instances.yml
+ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yml
 ```
 ***TIP***: Empty the /root/.ssh/known_hosts if you need to redeploy.
 
