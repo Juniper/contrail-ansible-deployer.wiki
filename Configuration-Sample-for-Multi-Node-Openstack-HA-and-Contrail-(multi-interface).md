@@ -1,6 +1,8 @@
 _**NOTE:**_ If you have host-specific parameters, for example, if your interface names are different on each host, you could specify them under each role (see below). The more specific setting will take precedence. For example, if there was no "network_interface" setting under role "openstack" for bms1, then it will take "eth2" from the global variable, but since there is a setting under bms1->openstack section, it will take eno1.
 
 ```
+CONTAINER_REGISTRY: ci-repo.englab.juniper.net:5000
+REGISTRY_PRIVATE_INSECURE: True
 provider_config:
   bms:
     ssh_pwd: c0ntrail123
