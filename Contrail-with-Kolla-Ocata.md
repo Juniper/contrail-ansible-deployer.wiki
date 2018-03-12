@@ -31,6 +31,8 @@ Here's minimal configuration for single node, single interface all-in-one cluste
 
 
 ```
+CONTAINER_REGISTRY: ci-repo.englab.juniper.net:5000
+REGISTRY_PRIVATE_INSECURE: True
 provider_config:
   bms:
     ssh_pwd: c0ntrail123
