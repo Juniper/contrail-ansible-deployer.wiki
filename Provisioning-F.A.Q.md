@@ -29,3 +29,8 @@
 3. How to specify host specific parameters (for example, the interface names are different for the different servers in the cluster)?
 
    **Resolution:** Check [the example here](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface)).
+
+4. Containers are not accessible (pulled) from private registry given as "CONTAINER_REGISTRY".
+
+  **Resolution:** Check that "REGISTRY_PRIVATE_INSECURE" is set to True. Example here:
+  [Sample instances.yaml](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Kolla-Ocata#13-configure-necessary-parameters-configinstancesyaml-under-appropriate-parameters)
