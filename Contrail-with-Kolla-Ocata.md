@@ -53,6 +53,7 @@ instances:
       vrouter:
       openstack:
 contrail_configuration:
+  CONTRAIL_VERSION: latest
   CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: 192.168.1.1
   RABBITMQ_NODE_PORT: 5673
