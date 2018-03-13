@@ -53,8 +53,6 @@ instances:
       vrouter:
       openstack:
 contrail_configuration:
-  CONTAINER_REGISTRY: opencontrailnightly
-  CONTRAIL_VERSION: master-centos7-ocata-bld-5
   CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: 192.168.1.1
   RABBITMQ_NODE_PORT: 5673
