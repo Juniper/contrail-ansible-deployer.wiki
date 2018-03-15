@@ -1,5 +1,8 @@
 _**NOTE:**_ If you have host-specific parameters, for example, if your interface names are different on each host, you could specify them under each role (see below). The more specific setting will take precedence. For example, if there was no "network_interface" setting under role "openstack" for bms1, then it will take "eth2" from the global variable, but since there is a setting under bms1->openstack section, it will take eno1.
 
+_**Known Issues:**_
+  
+[Bug #1756102](https://review.opencontrail.org/#/c/40710/) - You can manually patch the changes into the contrail-ansible-deployer code until this change is merged
 ```
 
 provider_config:
