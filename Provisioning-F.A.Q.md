@@ -50,10 +50,10 @@
         Swap:            0B          0B          0B
         insmod: ERROR: could not insert module /opt/contrail/vrouter-kernel-modules/3.10.0-693.21.1.el7.x86_64/vrouter.ko: Unknown symbol in module
         ERROR: Failed to insert vrouter kernel module
-         ```
+     ```
 
     
-        **Resolution:** The vrouter module is now dependent on the host kernel being 3.10.0-693.21.1.el7.x86_64. Install this kernel version on the target nodes before running provision:
+    **Resolution:** The vrouter module is now dependent on the host kernel being 3.10.0-693.21.1.el7.x86_64. Install this kernel version on the target nodes before running provision:
 
     ```
         yum -y install kernel-3.10.0-693.21.1.el7.x86_64                                                                                                                                                    
