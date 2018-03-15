@@ -1,3 +1,7 @@
+_**Known Issues:**_
+  
+    [Bug #1756102](https://review.opencontrail.org/#/c/40710/): You can manually patch the changes into the contrail-ansible-deployer code until this change is merged
+
 ```
 provider_config:
   bms:
