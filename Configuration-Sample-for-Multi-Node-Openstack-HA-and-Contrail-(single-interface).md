@@ -56,11 +56,13 @@ instances:
     ip: 192.168.1.57
     roles:
       vrouter:
+      openstack_compute:
   centos8:
     provider: bms
     ip: 192.168.1.58
     roles:
       vrouter:
+      openstack_compute:
 contrail_configuration:
   CONTRAIL_VERSION: master-centos7-ocata-bld-3
   CONTROLLER_NODES: 192.168.1.54,192.168.1.55,192.168.1.56
@@ -69,7 +71,6 @@ contrail_configuration:
   VROUTER_GATEWAY: 192.168.1.1
   PHYSICAL_INTERFACE: eth1
   IPFABRIC_SERVICE_IP: 192.168.1.160
-  KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
   KEYSTONE_AUTH_HOST: 192.168.1.160
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
@@ -78,5 +79,7 @@ kolla_config:
     contrail_api_interface_address: 192.168.1.54
     network_interface: "eth1"
     enable_haproxy: "yes"
+  kolla_passwords:
+    keystone_admin_password: c0ntrail123
 
 ```
