@@ -37,20 +37,23 @@
 
 5. vrouter module is not getting installed on the computes. Seeing the vrouter container in error state and docker logs show the below error: 
 
-    [srvr5] ~ # docker logs vrouter_vrouter-kernel-init_1
-/bin/cp: cannot create regular file '/host/bin/vif': No such file or directory
-INFO: Load kernel module for kver=3.10.0
-INFO: Modprobing vrouter /opt/contrail/vrouter-kernel-modules/3.10.0-693.21.1.el7.x86_64/vrouter.ko
-              total        used        free      shared  buff/cache   available
-Mem:            62G        999M         55G        9.1M        5.9G         60G
-Swap:            0B          0B          0B
-              total        used        free      shared  buff/cache   available
-Mem:            62G        741M         61G        9.1M        923M         61G
-Swap:            0B          0B          0B
-insmod: ERROR: could not insert module /opt/contrail/vrouter-kernel-modules/3.10.0-693.21.1.el7.x86_64/vrouter.ko: Unknown symbol in module
-ERROR: Failed to insert vrouter kernel module
+    ```
+        [srvr5] ~ # docker logs vrouter_vrouter-kernel-init_1
+        /bin/cp: cannot create regular file '/host/bin/vif': No such file or directory
+        INFO: Load kernel module for kver=3.10.0
+        INFO: Modprobing vrouter /opt/contrail/vrouter-kernel-modules/3.10.0-693.21.1.el7.x86_64/vrouter.ko
+                      total        used        free      shared  buff/cache   available
+        Mem:            62G        999M         55G        9.1M        5.9G         60G
+        Swap:            0B          0B          0B
+                      total        used        free      shared  buff/cache   available
+        Mem:            62G        741M         61G        9.1M        923M         61G
+        Swap:            0B          0B          0B
+        insmod: ERROR: could not insert module /opt/contrail/vrouter-kernel-modules/3.10.0-693.21.1.el7.x86_64/vrouter.ko: Unknown symbol in module
+        ERROR: Failed to insert vrouter kernel module
+         ```
 
-    **Resolution:** The vrouter module is now dependent on the host kernel being 3.10.0-693.21.1.el7.x86_64. Install this kernel version on the target nodes before running provision:
+    
+        **Resolution:** The vrouter module is now dependent on the host kernel being 3.10.0-693.21.1.el7.x86_64. Install this kernel version on the target nodes before running provision:
 
     ```
         yum -y install kernel-3.10.0-693.21.1.el7.x86_64                                                                                                                                                    
