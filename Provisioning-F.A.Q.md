@@ -35,7 +35,7 @@
     **Resolution:** Check that "REGISTRY_PRIVATE_INSECURE" is set to True. Example here:
   [Sample instances.yaml](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Kolla-Ocata#13-configure-necessary-parameters-configinstancesyaml-under-appropriate-parameters)
 
-5. vrouter module is not getting installed on the computes. Seeing the vrouter container in error state and docker logs show the below error: 
+5. ### vrouter module is not getting installed on the computes. Seeing the vrouter container in error state and docker logs show the below error: 
 
     ```
         [srvr5] ~ # docker logs vrouter_vrouter-kernel-init_1
