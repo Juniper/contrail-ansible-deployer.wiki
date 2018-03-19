@@ -72,6 +72,8 @@ instances:
     ip: 192.168.1.58
     roles:
       vrouter:
+        # Add following line for TSN Compute Node
+        TSN_EVPN_MODE: True
       openstack_compute:
 contrail_configuration:
   CLOUD_ORCHESTRATOR: openstack
@@ -80,6 +82,10 @@ contrail_configuration:
   KEYSTONE_AUTH_ADMIN_PASSWORD: c0ntrail123
   KEYSTONE_AUTH_URL_VERSION: /v3
   IPFABRIC_SERVICE_IP: 192.168.10.160
+  # Add following line for TSN Compute Node
+  TSN_NODES: 192.168.1.58
+  # For EVPN VXLAN TSN
+  ENCAP_PRIORITY: "VXLAN,MPLSoUDP,MPLSoGRE"
   VROUTER_GATEWAY: 192.168.10.1
   PHYSICAL_INTERFACE: eth2
 kolla_config:
