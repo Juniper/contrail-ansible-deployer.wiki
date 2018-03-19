@@ -52,6 +52,7 @@ instances:
       webui:
       vrouter:
       openstack:
+      openstack_compute:
 contrail_configuration:
   CONTRAIL_VERSION: latest
   CLOUD_ORCHESTRATOR: openstack
