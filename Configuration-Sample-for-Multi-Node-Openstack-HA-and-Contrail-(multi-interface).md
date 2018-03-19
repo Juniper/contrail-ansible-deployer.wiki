@@ -65,12 +65,14 @@ instances:
     roles:
       vrouter:
         PHYSICAL_INTERFACE: eno1
+      openstack_compute:
         network_interface: eno1
   bms8:
     provider: bms
     ip: 192.168.1.58
     roles:
       vrouter:
+      openstack_compute:
 contrail_configuration:
   CLOUD_ORCHESTRATOR: openstack
   CONTROLLER_NODES: 192.168.10.54,192.168.10.55,192.168.10.56
