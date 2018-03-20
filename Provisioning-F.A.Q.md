@@ -60,3 +60,21 @@
         yum update
         reboot
     ```
+
+6. ### Error retrieving container images: 
+   
+   ```
+      fatal: [10.87.70.19]: FAILED! => {“changed”: true, “msg”: “’Traceback (most recent call last):
+      File   \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 785, in main\\n    
+      result = bool(getattr(dw,  module.params.get(\\‘action\\‘))())\\n  
+      File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 583, in recreate_or_restart_container\\n
+      self.start_container()\\n  File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 595, in start_container\\n
+      self.pull_image()\\n  File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 445, in pull_image\\n    
+      repository=image, tag=tag, stream=True\\n
+      File \“/usr/lib/python2.7/site-packages/docker/api/image.py\“, line 175, in pull\\n
+      self._raise_for_status(response)\\n  File \“/usr/lib/python2.7/site-packages/docker/client.py\“, line 173, in _raise_for_status\\n
+      raise errors.NotFound(e, response, explanation=explanation)\\nNotFound: 404 Client Error: Not Found (\“{\“message\“:\“manifest for opencontrailnightly/contrail-openstack-ironic-notification-manager:master-centos7-ocata-bld-33 not found\“}\“)\\n’“}
+       to retry, use: --limit @/root/contrail-ansible-deployer/playbooks/install_contrail.retry
+   ```
+
+   **Resolution:** Check CONTRAIL_VERSION. It should have a valid tag that is found here: [opencontrailnightly tags](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
