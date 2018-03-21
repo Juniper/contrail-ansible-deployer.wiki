@@ -78,3 +78,25 @@
    ```
 
    **Resolution:** Check CONTRAIL_VERSION. It should have a valid tag that is found here: [opencontrailnightly tags](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
+
+7. ###Seeing this error: 
+   ```
+      2018-03-21 00:47:16,884 p=16999 u=root |  TASK [iscsi : Ensuring config directories exist] 
+*********************************************************************************************************************************
+
+      2018-03-21 00:47:16,959 p=16999 u=root |  fatal: [10.0.0.4]: FAILED! => {"msg": "The conditional check 
+      'inventory_hostname in groups['compute'] or inventory_hostname in groups['storage']' failed. The error was: 
+      error while evaluating conditional (inventory_hostname in groups['compute'] or inventory_hostname in 
+      groups['storage']): Unable to look up a name or access an attribute in template string ({% if 
+      inventory_hostname in groups['compute'] or inventory_hostname in groups['storage'] %} True {% else %} False 
+      {% endif %}).\nMake sure your variable name does not contain invalid characters like '-': argument of type 
+      'StrictUndefined' is not iterable\n\nThe error appears to have been in '/root/contrail-kolla-
+      ansible/ansible/roles/iscsi/tasks/config.yml': line 2, column 3, but may\nbe elsewhere in the file depending 
+      on the exact syntax problem.\n\nThe offending line appears to be:\n\n---\n- name: Ensuring config 
+      directories exist\n  ^ here\n"}
+
+      2018-03-21 00:47:16,961 p=16999 u=root |        to retry, use: --limit @/root/contrail-ansible-
+      deployer/playbooks/install_contrail.retry
+   ```
+
+**Resolution:**: This is a result of the recent change done via [Bug #1756133](https://review.opencontrail.org/#/c/40680/) There is a use-case where vrouter needs to be provisioned without being accompanied by nova-compute. So the "openstack_compute" is not automatically inferred when "vrouter" role is specified. The "openstack_compute" role needs to be explicitly stated along with "vrouter" 
