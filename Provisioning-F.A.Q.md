@@ -79,10 +79,9 @@
 
    **Resolution:** Check CONTRAIL_VERSION. It should have a valid tag that is found here: [opencontrailnightly tags](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
 
-7. ###Seeing this error: 
+7. ### Seeing this error: 
    ```
-      2018-03-21 00:47:16,884 p=16999 u=root |  TASK [iscsi : Ensuring config directories exist] 
-*********************************************************************************************************************************
+      2018-03-21 00:47:16,884 p=16999 u=root |  TASK [iscsi : Ensuring config directories exist] *********************************************************************************************************************************
 
       2018-03-21 00:47:16,959 p=16999 u=root |  fatal: [10.0.0.4]: FAILED! => {"msg": "The conditional check 
       'inventory_hostname in groups['compute'] or inventory_hostname in groups['storage']' failed. The error was: 
