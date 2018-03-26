@@ -49,7 +49,7 @@ instances:
 contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
-  KUBERNETES_CLUSTER_PROJECT={}
+  KUBERNETES_CLUSTER_PROJECT: {}
 ```
 * Turn swap off:
 ``` 
