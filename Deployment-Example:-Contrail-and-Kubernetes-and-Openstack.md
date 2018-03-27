@@ -79,6 +79,7 @@ instances:
         analytics:
         webui:
         k8s_master:
+        kubemanager:
         openstack_control:
         openstack_network:
         openstack_storage:
