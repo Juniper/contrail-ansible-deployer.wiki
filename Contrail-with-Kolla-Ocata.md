@@ -27,8 +27,31 @@ cd contrail-ansible-deployer
 
 #### 1.3 Configure necessary parameters config/instances.yaml under appropriate parameters
 
-Here's minimal configuration for single node, single interface all-in-one cluster. 
+Here's the bare minimal configuration for single node, single interface all-in-one cluster. 
 
+```
+provider_config:
+  bms:
+    ssh_pwd: c0ntrail123
+    ssh_user: root
+    ntpserver: 10.84.5.100
+    domainsuffix: local
+instances:
+  aio:
+    provider: bms
+    ip: 192.168.1.60
+contrail_configuration:
+  RABBITMQ_NODE_PORT: 5673
+  AUTH_MODE: keystone
+  KEYSTONE_AUTH_URL_VERSION: /v3
+kolla_config:
+  kolla_globals:
+    enable_haproxy: no
+  kolla_passwords:
+    keystone_admin_password: c0ntrail123
+```
+
+And here is a slightly more elaborate file for a similar single node All-in-one for explaining purpose
 
 ```
 CONTAINER_REGISTRY: ci-repo.englab.juniper.net:5000
@@ -80,6 +103,7 @@ kolla_config:
 *    [Kolla Globals File](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/etc/kolla/globals.yml.original)
 *    [More Kolla Configs](https://github.com/Juniper/contrail-kolla-ansible/blob/contrail/ocata/ansible/group_vars/all.yml)
 *    [Contrail Configuration Parameters](https://github.com/Juniper/contrail-container-builder/blob/master/containers/base/common.sh)
+4. If "roles" is not specified, then all the following roles are assumed:
 4. CONTAINER_REGISTRY can be set to your local docker registry if you are building your own containers. If not specified, it will try to pull the containers from docker hub.
    If a custom registry is specified, please note that you will have to specify the same registry under kolla_globals as "contrail_docker_registry". This is not automatically derived for now and will be done in a later code change.
 5. CONTRAIL_VERSION, if not specified, will default to the "latest" tag. If you like a specific version from nightly builds, you can specify one of the tags found [here](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
