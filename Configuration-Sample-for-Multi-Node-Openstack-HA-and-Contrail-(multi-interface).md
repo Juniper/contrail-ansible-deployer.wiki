@@ -1,8 +1,10 @@
+_**WHAT'S NEW:**_ 
+There is no need to mention interface names for openstack configurations. The interface names for "network_interface" and "kolla_external_vip_interface" will be derived from CONTROL_DATA_NET_LIST.
+
+
 _**NOTE:**_ If you have host-specific parameters, for example, if your interface names are different on each host, you could specify them under each role (see below). The more specific setting will take precedence. For example, if there was no "PHYSICAL_INTERFACE" setting under role "vrouter" for bms7, then it will take "eth2" from the global variable, but since there is a setting under bms7->vrouter section, it will take eno1.
 
-_**Known Issues:**_
-  
-[Bug #1759731](https://review.opencontrail.org/#/c/41169/) - You can manually patch the changes into the contrail-ansible-deployer code until this change is merged
+
 ```
 
 provider_config:
