@@ -159,14 +159,26 @@ At the end of the procedure you should also be able to connect to the Contrail w
 
 ## Launching & Interconnecting Tenant PODs and VMs
 
-*** UNDER CONSTRUCTION FROM HERE ON ***
-
+```
 yum install -y gcc python-devel wget
 pip install python-openstackclient
 source /etc/kolla/admin-openrc.sh
-wget http://download.cirros-cloud.net/0.3.2/cirros-0.3.2-x86_64-disk.img
-glance image-create --name cirros --file cirros-0.3.2-x86_64-disk.img --visibility public --disk-format qcow2 --container-format bare
+wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
+openstack image create cirros2 --disk-format qcow2 --public --container-format bare --file cirros-0.4.0-x86_64-disk.img
+
+# If traceback, follow the solution on this URL: 
+# https://ask.openstack.org/en/question/110437/importerror-cannot-import-name-unrewindablebodyerror/
+# and reinstall the python-openstackclient
+
 nova flavor-create m1.tiny auto 512 1 1
+
+###UNDER CONSTRUCTION###
+
 nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM1
 nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM2
+
+git clone https://github.com/virtualhops/k8s-demo
+kubectl create -f k8s-demo/po-ubuntuapp.yaml
+kubectl create -f k8s-demo/rc-frontend.yaml
+
 
