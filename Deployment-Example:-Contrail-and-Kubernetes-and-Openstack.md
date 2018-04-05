@@ -80,10 +80,7 @@ instances:
         webui:
         k8s_master:
         kubemanager:
-        openstack_control:
-        openstack_network:
-        openstack_storage:
-        openstack_monitoring:
+        openstack:
   kvm2:
     provider: kvm
     host: 172.16.10.1
@@ -110,6 +107,7 @@ contrail_configuration:
   AUTH_MODE: keystone
   KEYSTONE_AUTH_HOST: 192.168.122.100
   KEYSTONE_AUTH_URL_VERSION: /v3
+  UPGRADE_KERNEL: true
 
 kolla_config:
   customize:
