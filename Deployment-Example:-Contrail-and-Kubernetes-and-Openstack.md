@@ -126,6 +126,8 @@ kolla_config:
 
 Before starting the deployment, make sure you have this fix applied: https://review.opencontrail.org/#/c/40460/
 
+*NOTE*: Make sure you have these changes: https://review.opencontrail.org/#/c/41310
+
 The deployment takes just three steps:
 
 ```
