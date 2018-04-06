@@ -56,19 +56,19 @@ provider_config:
     ssh_user: root
     ssh_public_key:
     ssh_private_key:
-    vcpu: 4
-    vram: 16000
+    vcpu: 12
+    vram: 64000
     vdisk: 100G
     subnet_prefix: 192.168.122.0
     subnet_netmask: 255.255.255.0
     gateway: 192.168.122.1
-    nameserver: 172.16.10.100
+    nameserver: 10.84.5.100
     ntpserver: 192.168.122.1
     domainsuffix: local
 instances:
-  kvm1:
+  kvm101:
     provider: kvm
-    host: 172.16.10.1
+    host: 10.87.64.23
     bridge: default
     ip: 192.168.122.100
     roles:
@@ -81,33 +81,33 @@ instances:
         k8s_master:
         kubemanager:
         openstack:
-  kvm2:
+  kvm102:
     provider: kvm
-    host: 172.16.10.1
+    host: 10.87.64.23
     bridge: default
     ip: 192.168.122.101
     roles:
         vrouter:
-        openstack_compute:
         k8s_node:
-  kvm3:
+        openstack_compute:
+  kvm103:
     provider: kvm
-    host: 172.16.10.1
+    host: 10.87.64.23
     bridge: default
     ip: 192.168.122.102
     roles:
         vrouter:
-        openstack_compute:
         k8s_node:
+        openstack_compute:
 contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
-  CLOUD_ORCHESTRATOR: openstack
+  UPGRADE_KERNEL: true
   RABBITMQ_NODE_PORT: 5673
   AUTH_MODE: keystone
-  KEYSTONE_AUTH_HOST: 192.168.122.100
   KEYSTONE_AUTH_URL_VERSION: /v3
-  UPGRADE_KERNEL: true
+  KEYSTONE_AUTH_ADMIN_PASSWORD: contrail123
+  CLOUD_ORCHESTRATOR: openstack
 
 kolla_config:
   customize:
@@ -116,12 +116,10 @@ kolla_config:
       virt_type=qemu
       cpu_mode=none
   kolla_globals:
-    network_interface: eth0
-    kolla_internal_vip_address: 192.168.122.100
-    contrail_api_interface_address: 192.168.122.100
-    enable_haproxy: no
-  kolla_passwords:
-    keystone_admin_password: c0ntrail123
+    network_interface: "eth0"
+    kolla_internal_vip_address: "192.168.122.100"
+    kolla_external_vip_address: "192.168.122.100"
+    enable_haproxy: "no"
 ```
 
 ## Deploying the Cluster
