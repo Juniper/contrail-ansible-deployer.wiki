@@ -162,7 +162,7 @@ yum install -y gcc python-devel wget
 pip install python-openstackclient
 source /etc/kolla/admin-openrc.sh
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
-openstack image create cirros2 --disk-format qcow2 --public --container-format bare --file cirros-0.4.0-x86_64-disk.img
+openstack image create cirros --disk-format qcow2 --public --container-format bare --file cirros-0.4.0-x86_64-disk.img
 
 # If traceback, follow the solution on this URL: 
 # https://ask.openstack.org/en/question/110437/importerror-cannot-import-name-unrewindablebodyerror/
