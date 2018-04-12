@@ -120,6 +120,8 @@ kolla_config:
     kolla_internal_vip_address: "192.168.122.100"
     kolla_external_vip_address: "192.168.122.100"
     enable_haproxy: "no"
+    enable_ironic: "no"
+    enable_swift: "no"
 ```
 
 ## Deploying the Cluster
