@@ -171,7 +171,7 @@ nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM1
 nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM2
 
 git clone https://github.com/virtualhops/k8s-demo
-kubectl create -f k8s-demo/po-ubuntuapp.yaml
-kubectl create -f k8s-demo/rc-frontend.yaml
+kubectl create -f k8s-demo/po-ubuntuapp.yml
+kubectl create -f k8s-demo/rc-frontend.yml
 
 
