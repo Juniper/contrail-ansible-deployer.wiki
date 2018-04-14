@@ -54,8 +54,7 @@ kolla_config:
 And here is a slightly more elaborate file for a similar single node All-in-one for explaining purpose
 
 ```
-CONTAINER_REGISTRY: ci-repo.englab.juniper.net:5000
-REGISTRY_PRIVATE_INSECURE: True
+
 provider_config:
   bms:
     ssh_pwd: c0ntrail123
@@ -76,6 +75,9 @@ instances:
       vrouter:
       openstack:
       openstack_compute:
+global_configuration:
+  CONTAINER_REGISTRY: ci-repo.englab.juniper.net:5000
+  REGISTRY_PRIVATE_INSECURE: True
 contrail_configuration:
   CONTRAIL_VERSION: latest
   CLOUD_ORCHESTRATOR: openstack
