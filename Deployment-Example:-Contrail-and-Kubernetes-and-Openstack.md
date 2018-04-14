@@ -100,6 +100,7 @@ instances:
         k8s_node:
         openstack_compute:
 contrail_configuration:
+  CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
   UPGRADE_KERNEL: true
   RABBITMQ_NODE_PORT: 5673
