@@ -99,6 +99,8 @@ instances:
         vrouter:
         k8s_node:
         openstack_compute:
+global_configuration:
+  CONTAINER_REGISTRY: opencontrailnightly
 contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
