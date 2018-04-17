@@ -160,6 +160,16 @@ At the end of the procedure you should also be able to connect to the Contrail w
 ```
 # We are seeing issues with python client packages. Follow the solution on this URL: 
 # https://ask.openstack.org/en/question/110437/importerror-cannot-import-name-unrewindablebodyerror/
+#
+# pip uninstall -y requests
+# pip uninstall -y urllib3
+# yum remove -y python-urllib3
+# yum remove -y python-requests
+# yum install -y python-urllib3
+# yum install -y python-requests
+# 
+# Then proceed with the original recipe:
+# 
 
 yum install -y gcc python-devel wget
 pip install python-openstackclient
