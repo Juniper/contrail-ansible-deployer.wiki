@@ -89,7 +89,7 @@ contrail_configuration:
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
   kolla_globals:
-    kolla_internal_vip_address: <Internal VIP IP>
+    kolla_internal_vip_address: <Internal VIP>
     contrail_api_interface_address: <Contrail API Addr>
     enable_haproxy: no
   kolla_passwords:
