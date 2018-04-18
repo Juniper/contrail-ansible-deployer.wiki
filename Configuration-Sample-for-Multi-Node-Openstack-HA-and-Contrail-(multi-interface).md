@@ -87,8 +87,8 @@ contrail_configuration:
   PHYSICAL_INTERFACE: <Interface name>
 kolla_config:
   kolla_globals:
-    kolla_internal_vip_address: <Internal VIP IP>
-    kolla_external_vip_address: <External VIP IP>
+    kolla_internal_vip_address: <Internal VIP>
+    kolla_external_vip_address: <External VIP>
     contrail_api_interface_address: <Contrail API IP>
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
