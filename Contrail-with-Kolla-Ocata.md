@@ -32,14 +32,14 @@ Here's the bare minimal configuration for single node, single interface all-in-o
 ```
 provider_config:
   bms:
-    ssh_pwd: c0ntrail123
+    ssh_pwd: <Pwd>
     ssh_user: root
-    ntpserver: 10.84.5.100
+    ntpserver: <NTP Server>
     domainsuffix: local
 instances:
   bms1:
     provider: bms
-    ip: 192.168.1.51
+    ip: <BMS IP>
 contrail_configuration:
   RABBITMQ_NODE_PORT: 5673
   AUTH_MODE: keystone
@@ -48,7 +48,7 @@ kolla_config:
   kolla_globals:
     enable_haproxy: no
   kolla_passwords:
-    keystone_admin_password: c0ntrail123
+    keystone_admin_password: <Keystone Admin Password>
 ```
 
 And here is a slightly more elaborate file for a similar single node All-in-one for explaining purpose
@@ -57,14 +57,14 @@ And here is a slightly more elaborate file for a similar single node All-in-one 
 
 provider_config:
   bms:
-    ssh_pwd: c0ntrail123
+    ssh_pwd: <Pwd>
     ssh_user: root
-    ntpserver: 10.84.5.100
+    ntpserver: <NTP Server>
     domainsuffix: local
 instances:
   bms1:
     provider: bms
-    ip: 192.168.1.51
+    ip: <BMS IP>
     roles:
       config_database:
       config:
@@ -76,24 +76,24 @@ instances:
       openstack:
       openstack_compute:
 global_configuration:
-  CONTAINER_REGISTRY: ci-repo.englab.juniper.net:5000
+  CONTAINER_REGISTRY: <Registry FQDN/IP>:<Registry Port>
   REGISTRY_PRIVATE_INSECURE: True
 contrail_configuration:
   CONTRAIL_VERSION: latest
   CLOUD_ORCHESTRATOR: openstack
-  VROUTER_GATEWAY: 192.168.1.1
+  VROUTER_GATEWAY: <Gateway IP>
   RABBITMQ_NODE_PORT: 5673
-  PHYSICAL_INTERFACE: eth1
+  PHYSICAL_INTERFACE: <Interface name>
   AUTH_MODE: keystone
-  CONTROL_DATA_NET_LIST: 192.168.1.0/24
+  CONTROL_DATA_NET_LIST: <Control Data Subnet CIDR>
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
   kolla_globals:
-    kolla_internal_vip_address: 192.168.1.51
-    contrail_api_interface_address: 192.168.1.51
+    kolla_internal_vip_address: <Internal VIP IP>
+    contrail_api_interface_address: <Contrail API Addr>
     enable_haproxy: no
   kolla_passwords:
-    keystone_admin_password: c0ntrail123
+    keystone_admin_password: <Keystone Admin Password>
 ```
 
 
