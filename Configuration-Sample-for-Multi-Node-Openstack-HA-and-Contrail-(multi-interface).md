@@ -9,29 +9,29 @@ _**NOTE:**_ If you have host-specific parameters, for example, if your interface
 
 provider_config:
   bms:
-    ssh_pwd: c0ntrail123
+    ssh_pwd: <Pwd>
     ssh_user: root
-    ntpserver: 10.84.5.100
+    ntpserver: <NTP Server>
     domainsuffix: local
 instances:
   bms1:
     provider: bms
-    ip: 192.168.1.51
+    ip: <BMS1 IP>
     roles:
       openstack:
   bms2:
     provider: bms
-    ip: 192.168.1.52
+    ip: <BMS2 IP>
     roles:
       openstack:
   bms3:
     provider: bms
-    ip: 192.168.1.53
+    ip: <BMS3 IP>
     roles:
       openstack:
   bms4:
     provider: bms
-    ip: 192.168.1.54
+    ip: <BMS4 IP>
     roles:
       config_database:
       config:
@@ -41,7 +41,7 @@ instances:
       webui:
   bms5:
     provider: bms
-    ip: 192.168.1.55
+    ip: <BMS5 IP>
     roles:
       config_database:
       config:
@@ -51,7 +51,7 @@ instances:
       webui:
   bms6:
     provider: bms
-    ip: 192.168.1.56
+    ip: <BMS6 IP>
     roles:
       config_database:
       config:
@@ -61,15 +61,15 @@ instances:
       webui:
   bms7:
     provider: bms
-    ip: 192.168.1.57
+    ip: <BMS7 IP>
     roles:
       vrouter:
-        PHYSICAL_INTERFACE: eno1
-        VROUTER_GATEWAY: 192.168.10.1
+        PHYSICAL_INTERFACE: <Interface name>
+        VROUTER_GATEWAY: <Gateway IP>
       openstack_compute:
   bms8:
     provider: bms
-    ip: 192.168.1.58
+    ip: <BMS8 IP>
     roles:
       vrouter:
         # Add following line for TSN Compute Node
@@ -77,19 +77,19 @@ instances:
       openstack_compute:
 contrail_configuration:
   CLOUD_ORCHESTRATOR: openstack
-  CONTROL_DATA_NET_LIST: 192.168.10.0/24
+  CONTROL_DATA_NET_LIST: <Control Data Subnet CIDR>
   KEYSTONE_AUTH_URL_VERSION: /v3
-  IPFABRIC_SERVICE_HOST: 192.168.10.160
+  IPFABRIC_SERVICE_HOST: <Service Host IP>
   # Add following line for TSN Compute Node
-  TSN_NODES: 192.168.1.58
+  TSN_NODES: <TSN NODE IP List>
   # For EVPN VXLAN TSN
   ENCAP_PRIORITY: "VXLAN,MPLSoUDP,MPLSoGRE"
-  PHYSICAL_INTERFACE: eth2
+  PHYSICAL_INTERFACE: <Interface name>
 kolla_config:
   kolla_globals:
-    kolla_internal_vip_address: 192.168.10.160
-    kolla_external_vip_address: 192.168.1.160
-    contrail_api_interface_address: 192.168.10.54
+    kolla_internal_vip_address: <Internal VIP IP>
+    kolla_external_vip_address: <External VIP IP>
+    contrail_api_interface_address: <Contrail API IP>
   kolla_passwords:
-    keystone_admin_password: c0ntrail123
+    keystone_admin_password: <Keystone Admin Password>
 ```
