@@ -17,17 +17,17 @@ instances:
       openstack:
   centos2:
     provider: bms
-    ip: <Centos1 IP>
+    ip: <Centos2 IP>
     roles:
       openstack:
   centos3:
     provider: bms
-    ip: <Centos1 IP>
+    ip: <Centos3 IP>
     roles:
       openstack:
   centos4:                                                       
     provider: bms
-    ip: <Centos1 IP>
+    ip: <Centos4 IP>
     roles:
       config_database:
       config:
@@ -37,7 +37,7 @@ instances:
       webui:
   centos5:
     provider: bms
-    ip: <Centos1 IP>
+    ip: <Centos5 IP>
     roles:
       config_database:
       config:
@@ -47,7 +47,7 @@ instances:
       webui:
   centos6:
     provider: bms
-    ip: <Centos1 IP>
+    ip: <Centos6 IP>
     roles:
       config_database:
       config:
@@ -57,13 +57,13 @@ instances:
       webui:
   centos7:
     provider: bms
-    ip: <Centos1 IP>
+    ip: <Centos7 IP>
     roles:
       vrouter:
       openstack_compute:
   centos8:
     provider: bms
-    ip: <Centos1 IP>
+    ip: <Centos8 IP>
     roles:
       vrouter:
       openstack_compute:
