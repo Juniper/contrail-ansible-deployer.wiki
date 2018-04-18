@@ -1,7 +1,7 @@
 
 * Re-image node to centos 7.4 :
 ``` 
-/cs-shared/server-manager/client/server-manager reimage --server_id b2s99 centos-7.4
+/cs-shared/server-manager/client/server-manager reimage --server_id <Server ID> centos-7.4
 ```
 
 * Install required/useful tools
@@ -23,7 +23,7 @@ Sample config/instances.yaml
 
 provider_config:
   bms:
-   ssh_pwd: c0ntrail123
+   ssh_pwd: <Password>
    ssh_user: root
    ssh_public_key: /root/.ssh/id_rsa.pub
    ssh_private_key: /root/.ssh/id_rsa
@@ -40,13 +40,13 @@ instances:
       webui:                   # Optional.
       k8s_master:              # Optional.
       kubemanager:             # Optional.
-   ip: 10.84.22.90
+   ip: <BMS1 IP>
   bms2:
    provider: bms
    roles:            # Optional.  If roles is not defined, all below roles will be created
      vrouter:        # Optional.
      k8s_node:       # Optional.
-   ip: 10.84.22.91
+   ip: <BMS2 IP>
 contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
