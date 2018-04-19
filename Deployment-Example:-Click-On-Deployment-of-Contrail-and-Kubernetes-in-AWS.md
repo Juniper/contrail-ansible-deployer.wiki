@@ -17,19 +17,15 @@ Just click on this button to create the stack:
 
 <a href="https://console.aws.amazon.com/cloudformation/home?region=us-west-1#/stacks/new?stackName=contrail-k8s&amp;templateURL=https://s3-eu-west-1.amazonaws.com/contrail-ansible-deployer/cloudformation_template.yaml" target="_blank"><img alt="Launch Stack" src="https://cdn.rawgit.com/buildkite/cloudformation-launch-stack-button-svg/master/launch-stack.svg"></a>
 
-- Click Next.
-- Give a name to the stack.
-- Set the AnsibleDeployerCommit to this (known to be stable) value: 4d7f1d9d3931d553ced178447cd37b0d0e81e936
-- Set the AnsibleDeployerConfigURL to this URL:
-
-https://s3.eu-west-2.amazonaws.com/contrail-templates/aws-k8s-config.yaml
-
-- Leave the AnsibleOrchestrator at its default value (kubernetes).
-- Set InstallContrail to Yes.
-- Remember - or - change the InstallPassword.
-- InstanceType: set it to t2.large. This will only affect the ansible VM because the configuration referred by the AnsibleDeployerConfigURL already specifies the instance_type of all the other VMs.
-- Leave the SubnetCIDR and VpcCIDR at their default values. Click Next. Again, Click Next.
-- Check "I acknowledge that AWS CloudFormation might create IAM resources". Click Create.
+1. Click Next. Give a name to the stack.
+2. Set the AnsibleDeployerCommit to this (known to be stable) value: 4d7f1d9d3931d553ced178447cd37b0d0e81e936
+3. Set the AnsibleDeployerConfigURL to this URL: https://s3.eu-west-2.amazonaws.com/contrail-templates/aws-k8s-config.yaml
+4. Leave the AnsibleOrchestrator at its default value (kubernetes).
+5. Set InstallContrail to Yes.
+6. Remember - or - change the InstallPassword.
+7. InstanceType: set it to t2.medium. This will only affect the ansible VM because the configuration referred by the AnsibleDeployerConfigURL already specifies the instance_type of all the other VMs.
+8. Leave the SubnetCIDR and VpcCIDR at their default values. Click Next. Again, Click Next.
+9. Check "I acknowledge that AWS CloudFormation might create IAM resources". Click Create.
 
 This will trigger the creation, among other things, of one instance that runs the Ansible host. In turn, the Ansible host will create the cluster:
 
