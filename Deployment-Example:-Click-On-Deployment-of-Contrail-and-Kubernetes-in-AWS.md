@@ -6,9 +6,8 @@ This document contains instructions to deploy a Contrail cluster that interconne
 
 New AWS individual users only have root access and they may optionally set up IAM. If you are connected as a root user, you only need to subscribe to the Centos 7 image. 
 
-- Once you have signed into the AWS console, go to the following URL: https://aws.amazon.com/marketplace/
-- Search for Centos and click on the "CentOS 7 (x86_64) - with Updates HVM" image
-- Continue to Subscribe. Accept Terms.
+1. Once you have signed into the AWS console, go to the following URL: https://aws.amazon.com/marketplace/
+2. Search for Centos and click on the "CentOS 7 (x86_64) - with Updates HVM" image. Continue to Subscribe. Accept Terms.
 
 If you are connected as an IAM user, check the Appendix at the end of the document.
 
