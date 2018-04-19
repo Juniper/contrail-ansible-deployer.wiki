@@ -4,13 +4,6 @@ This document contains instructions to deploy a Contrail cluster that interconne
 
 ## Requirements
 
-When you connect to the AWS Console, there are two types of login pages:
-
-- Root access requires: email address, and password.
-- IAM access requires: account ID or alias, IAM user name, and password.
-
-Additionally, you may set up multi-factor authentication. This, in combination with billing alerts, is essential to protect against hacking.
-
 New AWS individual users only have root access and they may optionally set up IAM. If you are connected as a root user, you only need to subscribe to the Centos 7 image. 
 
 - Once you have signed into the AWS console, go to the following URL: https://aws.amazon.com/marketplace/
