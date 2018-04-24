@@ -151,9 +151,6 @@ At the end of the procedure you should also be able to connect to the Contrail w
 
 * On the webUI, go to Configure > Networking > Ports > default-domain > default-project
 * Edit the vhost0 interfaces and under Advanced Options uncheck Packet Mode.
-* Restart the kube-dns PODs:
-
-`kubectl get pods -n kube-system | grep kube-dns | awk '{print $1}' | xargs kubectl delete -n kube-system pod`
 
 ## Launching & Interconnecting Tenant PODs and VMs
 
