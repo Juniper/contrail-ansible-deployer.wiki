@@ -52,25 +52,25 @@ provider_config:
   kvm:
     image: CentOS-7-x86_64-GenericCloud-1710.qcow2.xz
     image_url: https://cloud.centos.org/centos/7/images/
-    ssh_pwd: <password>
+    ssh_pwd: c0ntrail123
     ssh_user: root
     ssh_public_key:
     ssh_private_key:
     vcpu: 12
     vram: 64000
     vdisk: 100G
-    subnet_prefix: <Prefix Address>
-    subnet_netmask: <Subnet Mask>
-    gateway: <Gateway IP>
-    nameserver: <DNS Server IP>
-    ntpserver: <NTP Server IP>
+    subnet_prefix: 192.168.122.0
+    subnet_netmask: 255.255.255.0
+    gateway: 192.168.122.1
+    nameserver: 10.84.5.100
+    ntpserver: 192.168.122.1
     domainsuffix: local
 instances:
   kvm101:
     provider: kvm
-    host: < kvm101 host IP >
+    host: 10.87.64.23
     bridge: default
-    ip: <kvm101 IP>
+    ip: 192.168.122.100
     roles:
         config_database:
         config:
@@ -83,18 +83,18 @@ instances:
         openstack:
   kvm102:
     provider: kvm
-    host: <kvm102 host IP>
+    host: 10.87.64.23
     bridge: default
-    ip: <kvm102 IP>
+    ip: 192.168.122.101
     roles:
         vrouter:
         k8s_node:
         openstack_compute:
   kvm103:
     provider: kvm
-    host: <kvm103 host IP>
+    host: 10.87.64.23
     bridge: default
-    ip: <kvm103 IP>
+    ip: 192.168.122.102
     roles:
         vrouter:
         k8s_node:
@@ -108,7 +108,7 @@ contrail_configuration:
   RABBITMQ_NODE_PORT: 5673
   AUTH_MODE: keystone
   KEYSTONE_AUTH_URL_VERSION: /v3
-  KEYSTONE_AUTH_ADMIN_PASSWORD: <Keystone Admin Password>
+  KEYSTONE_AUTH_ADMIN_PASSWORD: contrail123
   CLOUD_ORCHESTRATOR: openstack
 
 kolla_config:
@@ -119,8 +119,8 @@ kolla_config:
       cpu_mode=none
   kolla_globals:
     network_interface: "eth0"
-    kolla_internal_vip_address: "<Internal VIP>"
-    kolla_external_vip_address: "<External VIP>"
+    kolla_internal_vip_address: "192.168.122.100"
+    kolla_external_vip_address: "192.168.122.100"
     enable_haproxy: "no"
     enable_ironic: "no"
     enable_swift: "no"
@@ -182,4 +182,5 @@ nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM2
 git clone https://github.com/virtualhops/k8s-demo
 kubectl create -f k8s-demo/po-ubuntuapp.yml
 kubectl create -f k8s-demo/rc-frontend.yml
+
 
