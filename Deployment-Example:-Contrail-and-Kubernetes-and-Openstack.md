@@ -118,7 +118,7 @@ kolla_config:
       virt_type=qemu
       cpu_mode=none
   kolla_globals:
-    network_interface: "eth0"
+    network_interface: "eth0"     #Do not change – this is the VM interface and not the host interface
     kolla_internal_vip_address: "192.168.122.100"
     kolla_external_vip_address: "192.168.122.100"
     enable_haproxy: "no"
