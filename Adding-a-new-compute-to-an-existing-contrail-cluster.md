@@ -47,10 +47,6 @@ instances:
     roles:
       vrouter:
       openstack_compute:
-global_configuration:
-  CONTAINER_REGISTRY: hub.juniper.net/contrail
-  CONTAINER_REGISTRY_USERNAME: JNPR-Customer200
-  CONTAINER_REGISTRY_PASSWORD: FSg0vLW^7oM#GZy8Ju*f
 contrail_configuration:
   CONTRAIL_VERSION: 5.0.0-0.40-ocata
   CONTROL_DATA_NET_LIST: 192.168.10.0/24
@@ -119,10 +115,7 @@ instances:
     roles:
       vrouter:
       openstack_compute:
-global_configuration:
-  CONTAINER_REGISTRY: hub.juniper.net/contrail
-  CONTAINER_REGISTRY_USERNAME: JNPR-Customer200
-  CONTAINER_REGISTRY_PASSWORD: FSg0vLW^7oM#GZy8Ju*f
+
 contrail_configuration:
   CONTRAIL_VERSION: 5.0.0-0.40-ocata
   CONTROL_DATA_NET_LIST: 192.168.10.0/24
@@ -198,10 +191,7 @@ instances:
     roles:
       vrouter:
       openstack_compute:
-global_configuration:
-  CONTAINER_REGISTRY: hub.juniper.net/contrail
-  CONTAINER_REGISTRY_USERNAME: JNPR-Customer200
-  CONTAINER_REGISTRY_PASSWORD: FSg0vLW^7oM#GZy8Ju*f
+
 contrail_configuration:
   CONTRAIL_VERSION: 5.0.0-0.40-ocata
   CONTROL_DATA_NET_LIST: 192.168.10.0/24
