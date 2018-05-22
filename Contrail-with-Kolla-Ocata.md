@@ -83,9 +83,7 @@ contrail_configuration:
   CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: <Gateway IP>
   RABBITMQ_NODE_PORT: 5673
-  PHYSICAL_INTERFACE: <Interface name>
   AUTH_MODE: keystone
-  CONTROL_DATA_NET_LIST: <Control Data Subnet CIDR>
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
   kolla_globals:
@@ -124,7 +122,6 @@ kolla_config:
 * [Click here for multi-node single-interface configuration](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(single-interface))
 8. If there are host specific values that need to be given per host (for example, if the names of the interfaces used for "network_interface" are different on the servers in your cluster), then refer to the [example here](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface)) to know about how to specify this.
 9. Many of the parameters are automatically derived to sane defaults which is how the first configuration works. Users can explicitly specify variables to override the derived values if required. Please look into the code if you want to know the derivation logic.
-10. CONTROL_DATA_NET_LIST can be a comma separated list of CIDR subnets that can be designated for CONTROL/DATA plane traffic. The 'kolla' parameters 'network_interface' will be derived from this subnet as the interface that corresponds to an IP address in this subnet. CONTROL_DATA_NET_LIST can still be used in a single interface setup by specifying the management subnet as the value so that the interface names need not be specified.
 
 #### 1.4 Install Contrail and Kolla requirements    
 
