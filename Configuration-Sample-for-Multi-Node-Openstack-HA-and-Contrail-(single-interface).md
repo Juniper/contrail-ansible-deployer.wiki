@@ -1,33 +1,31 @@
-_**Known Issues:**_
-  
-[Bug #1756102](https://review.opencontrail.org/#/c/40710/) - You can manually patch the changes into the contrail-ansible-deployer code until this change is merged
+
 
 ```
 provider_config:
   bms:
     ssh_pwd: <password>
     ssh_user: root
-    ntpserver: <NTP Server IP>
+    ntpserver: 10.84.5.100
     domainsuffix: local
 instances:
-  centos1:
+  server1:
     provider: bms
-    ip: <Centos1 IP>
+    ip: 10.0.0.1
     roles:
       openstack:
-  centos2:
+  server2:
     provider: bms
-    ip: <Centos2 IP>
+    ip: 10.0.0.2
     roles:
       openstack:
-  centos3:
+  server3:
     provider: bms
-    ip: <Centos3 IP>
+    ip: 10.0.0.3
     roles:
       openstack:
-  centos4:                                                       
+  server4:                                                       
     provider: bms
-    ip: <Centos4 IP>
+    ip: 10.0.0.4
     roles:
       config_database:
       config:
@@ -35,9 +33,9 @@ instances:
       analytics_database:
       analytics:
       webui:
-  centos5:
+  server5:
     provider: bms
-    ip: <Centos5 IP>
+    ip: 10.0.0.5
     roles:
       config_database:
       config:
@@ -45,9 +43,9 @@ instances:
       analytics_database:
       analytics:
       webui:
-  centos6:
+  server6:
     provider: bms
-    ip: <Centos6 IP>
+    ip: 10.0.0.6
     roles:
       config_database:
       config:
@@ -55,34 +53,39 @@ instances:
       analytics_database:
       analytics:
       webui:
-  centos7:
+  server7:
     provider: bms
-    ip: <Centos7 IP>
+    ip: 10.0.0.7
     roles:
       vrouter:
       openstack_compute:
-  centos8:
+  server8:
     provider: bms
-    ip: <Centos8 IP>
+    ip: 10.0.0.8
     roles:
       vrouter:
       openstack_compute:
 contrail_configuration:
   CONTRAIL_VERSION: <Build number>
-  CONTROLLER_NODES: <Controller Node IP list>
+  # Optional: Will be derived to mgmt IP list if not specified
+  CONTROLLER_NODES: 10.0.0.4,10.0.0.5,10.0.0.6
   CLOUD_ORCHESTRATOR: openstack
   RABBITMQ_NODE_PORT: 5673
-  VROUTER_GATEWAY: <Gateway IP>
-  PHYSICAL_INTERFACE: <Interface name>
+  VROUTER_GATEWAY: 10.0.0.254
+  # Optional: The IP where the nova api service is running. Derived to be same as kolla_internal_vip_address
   IPFABRIC_SERVICE_HOST: <Service Host IP>
+  # Optional: The IP where Keystone Service is running. Derived to be same as kolla_internal_vip_address
   KEYSTONE_AUTH_HOST: <Keystone Node IP>
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
   kolla_globals:
-    kolla_internal_vip_address: <Internal VIP>
-    contrail_api_interface_address: <Contrail API IP>
-    network_interface: <Interface name>
-    enable_haproxy: "yes"
+    # This needs to be a virtual IP where openstack services will be accessible on.
+    # Refer to the kolla documentation for more info.
+    # (https://github.com/openstack/kolla-ansible/blob/stable/ocata/etc/kolla/globals.yml#L26)
+    kolla_internal_vip_address: 10.0.0.100
+
+    # This should be the IP address hosting the Contrail API server.
+    contrail_api_interface_address: 10.0.0.4
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
 
