@@ -10,7 +10,7 @@ If API and MGMT are the same network then **API** will be used for describing.
 
 In order to setup Contrail in multi-interface environment you need to provide IP-s for all networks.
 For multi-interface setup it's very important to specify CONTROL_NODES list.
-If you have all services (config, control, analytics, webui, rabbitmq, databases, ...) located on the same instance then only CONTROLLER_NODES and CONTROL_NODES must be set. If services are located on different instances then appropriate variable ?_NODES must be set.
+If you have all services (config, control, analytics, webui, rabbitmq, databases, ...) located on the same instance then only CONTROLLER_NODES and CONTROL_NODES must be set. If services are located on different instances then appropriate variable *_NODES must be set.
 
 ```
 instances:
