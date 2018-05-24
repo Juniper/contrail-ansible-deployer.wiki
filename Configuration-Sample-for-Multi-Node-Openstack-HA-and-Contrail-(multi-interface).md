@@ -1,5 +1,8 @@
-_**WHAT'S NEW:**_ 
-CONTROL_DATA_NET_LIST has been deprecated. For now, OPENSTACK_NODES need to be set to the IP address list where Openstack services are desired on. The interface names for "network_interface" and "kolla_external_vip_interface" will be derived from this list.
+_**WHAT'S NEW:**_
+
+CONTROL_DATA_NET_LIST has been deprecated.
+
+kolla-ansible has parameter `network_interface`. It can be set in the global kolla section or individually for instance. For now, OPENSTACK_NODES can be set to the IP address list where Openstack services are desired on. The interface names for "network_interface" will be derived from this list. The OPENSTACK_NODES is a transitional parameter and it's better to use network_interface. This page will be fixed with changes in the code.
 
 
 _**NOTE:**_ If you have host-specific parameters, for example, if your interface names are different on each host, you could specify them under each role (see below). The more specific setting will take precedence. For example, if there was no "PHYSICAL_INTERFACE" setting under role "vrouter" for bms7, then it will take "eth2" from the global variable, but since there is a setting under bms7->vrouter section, it will take eno1.
