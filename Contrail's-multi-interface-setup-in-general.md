@@ -25,6 +25,8 @@ contrail_configuration:
   CONTROL_NODES: 192.168.0.1
 ```
 
+PHYSICAL_INTERFACE can be omitted in configuration. It will be derived inside each instance of vrouter-agent by evaluating the network path to IP-s from CONTROL_NODES list.
+
 **Known issues:**
 
 * Due to constraints in contrail-ansible-deployer in most cases API and MGMT network should be the same network.
