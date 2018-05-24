@@ -1,8 +1,8 @@
 **Terminology:**
 
-Control/Data network (CTRL/DATA) - network for data traffic of workload and for control traffic between compute nodes and control services.
-API network - network where API services are listening on.
-Management network (MGMT) - network for accessing instances.
+* Control/Data network (CTRL/DATA) - network for data traffic of workload and for control traffic between compute nodes and control services.
+* API network - network where API services are listening on.
+* Management network (MGMT) - network for accessing instances.
 
 **Description:**
 
