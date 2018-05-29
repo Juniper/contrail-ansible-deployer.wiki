@@ -1,6 +1,6 @@
 1. Seeing error below:
    ```
-   [root@a6s14 contrail-ansible-deployer]# ansible-playbook -i inventory/ -e orchestrator=vcenter  playbooks/install_contrail.yml
+   [root@a6s14 contrail-ansible-deployer]# ansible-playbook -i inventory/ -e orchestrator=vcenter  playbooks/install_openstack.yml
    ...
    ...
    ERROR! Unable to retrieve file contents
