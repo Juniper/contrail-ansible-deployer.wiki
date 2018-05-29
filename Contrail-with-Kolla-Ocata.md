@@ -128,15 +128,15 @@ kolla_config:
 The following playbook installs packages on the deployer host as well as the target host required to bring up the kolla and contrail containers. 
     
 ```
-ansible-playbook -i inventory/ playbooks/configure_instances.yml
+ansible-playbook -e orchestrator=openstack playbooks/configure_instances.yml
 ```
 
 
 # 2. Deploy contrail and kolla containers
 
 ```
-ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yml
-
+ansible-playbook -e orchestrator=openstack playbooks/install_openstack.yml
+ansible-playbook -e orchestrator=openstack playbooks/install_contrail.yml
 ```
 
 # 3 Run openstack commands
