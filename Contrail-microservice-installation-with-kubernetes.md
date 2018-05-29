@@ -59,10 +59,11 @@ swapoff -a
 
 * Run Configure
 ```
-ansible-playbook -i inventory/ playbooks/configure_instances.yml
+ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/configure_instances.yml
 ```
 
 * Run Install
 ```
 ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_contrail.yml
+ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_k8s.yml
 ```
