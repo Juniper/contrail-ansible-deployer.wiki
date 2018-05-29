@@ -132,15 +132,16 @@ kolla_config:
 With this new instances.yaml, run the `configure_instances.yml` playbook as below:
 
 ```
-ansible-playbook -i inventory/ playbooks/configure_instances.yml 
+ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/configure_instances.yml 
 ```
 
 This will now install the necessary software and prepare the new node for running the relevant containers
 
-Now the `install_contrail.yml` playbook can now be run with one new argument:
+Now playbooks can now be run in next way:
 
 ```
-ansible-playbook  -i inventory/ -e orchestrator=openstack --tags nova playbooks/install_contrail.yml
+ansible-playbook  -i inventory/ -e orchestrator=openstack --tags nova playbooks/install_openstack.yml
+ansible-playbook  -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yml
 ```
 
 The `--tags nova` option tells the kolla playbooks to run only the nova role so that the other containers are more or less undisturbed. This is very important because if this option is omitted (especially when multiple open stack nodes are running with HA), the mariadb galera cluster will go out of sync and will never converge. The only option in that case is to destroy the whole openstack cluster.
