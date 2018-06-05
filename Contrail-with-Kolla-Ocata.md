@@ -89,6 +89,8 @@ global_configuration:
   CONTAINER_REGISTRY: <Registry FQDN/IP>:<Registry Port>
   REGISTRY_PRIVATE_INSECURE: True
 contrail_configuration:
+  # Set UPGRADE_KERNEL to True to automatically install kernel version required by vrouter agent
+  UPGRADE_KERNEL: True
   CONTRAIL_VERSION: latest
   CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: <Gateway IP>
