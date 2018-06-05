@@ -40,6 +40,16 @@ instances:
   bms1:
     provider: bms
     ip: <BMS IP>
+    roles:
+      config_database:
+      config:
+      control:
+      analytics_database:
+      analytics:
+      webui:
+      vrouter:
+      openstack:
+      openstack_compute:  
 contrail_configuration:
   RABBITMQ_NODE_PORT: 5673
   AUTH_MODE: keystone
