@@ -155,6 +155,8 @@ ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contr
 
 #### 3.1 Install open stack clients
 
+The openstack clients need not be installed as the kolla_toolbox container already has the clients installed. Refer [here to use the kolla_toolbox.](https://github.com/Juniper/contrail-ansible-deployer/wiki/Provisioning-F.A.Q#how-to-use-the-kolla_toolbox-container-to-run-openstack-cli-commands). Or if you prefer to run the commands from the base host, follow the instructions below.
+
 The open stack clients were previously being automatically installed as part of the playbook run. But some dependent python libraries brought in as part of installing python docker compose libraries which now conflict with installing the python-openstackclients from Yum repos. The other option to get the python-openstackclient packages is installing through "pip" repos. But installing these pip packages can cause Ansible executable to crash because libraries being used by Ansible will also get changed. So the clients need to be installed manually using pip.
 
 ```
