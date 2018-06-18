@@ -165,7 +165,7 @@ pip install python-ironicclient
 
 #### 3.2 Test your setup with VM to VM ping
 ```
-source /etc/kolla/admin-openrc.sh
+source /etc/kolla/kolla-toolbox/admin-openrc.sh
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
 openstack image create cirros2 --disk-format qcow2 --public --container-format bare --file cirros-0.4.0-x86_64-disk.img                                      
 openstack network create testvn
