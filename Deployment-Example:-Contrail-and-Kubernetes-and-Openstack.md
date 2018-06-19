@@ -173,7 +173,7 @@ At the end of the procedure you should also be able to connect to the Contrail w
 yum install -y gcc python-devel wget
 pip install python-openstackclient
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
-source /etc/kolla/admin-openrc.sh
+source /etc/kolla/kolla-toolbox/admin-openrc.sh
 openstack image create cirros --disk-format qcow2 --public --container-format bare --file cirros-0.4.0-x86_64-disk.img
 nova flavor-create m1.tiny auto 512 1 1
 openstack network create net1
