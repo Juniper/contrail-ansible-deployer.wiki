@@ -101,7 +101,7 @@ If issue is in the neutron server (contrail core plugin) then do the following f
 
 **Note: "docker attach" - attaches to a running container to get ongoing output (stdout) and control it interactively.
 
-    10-> To disconnect from the debugging session, please make sure to use contrail+P and control+Q. If you exit the container or control+D in the pdb shell, then the docker container exists. 
+    10-> To disconnect from the debugging session, please make sure to use control+P and control+Q. If you exit the container or control+D in the pdb shell, then the docker container exits. 
 
 ## C++ modules
 
