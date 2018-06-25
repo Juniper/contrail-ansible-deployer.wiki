@@ -3,8 +3,9 @@ _**WHAT'S NEW:**_
 CONTROL_DATA_NET_LIST has been deprecated and has been removed.
 
 The following Kolla parameters are derived automatically:
-- kolla_internal_address and network_interface are derived based on kolla_internal_vip_address if it is provided, otherwise they are derived based on an instance IP  
-- kolla_external_vip_interface  is derived based on kolla_external_vip_address if it is provided, otherwise it is set to kolla_internal_address.
+  - kolla_internal_address and network_interface are derived based on kolla_internal_vip_address if it is provided, otherwise they are derived based on an instance IP  
+  - kolla_external_vip_interface  is derived based on kolla_external_vip_address if it is provided, otherwise it is set to kolla_internal_address.
+
 This derivation logic could be overwritten by explicitly setting of values for these variables in the kolla_global section. 
 
 
