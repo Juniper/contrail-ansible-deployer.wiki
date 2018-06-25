@@ -46,7 +46,7 @@ https://github.com/Juniper/contrail-container-builder/blob/master/kubernetes/sam
 ```
        cd <your contrail-container-build-repo>/kubernetes/manifests
 
-       ./resolve-manifest.sh contrail-template-openstack-k8s-non-nested.yaml  > non-nested-contrail.yml
+       ./resolve-manifest.sh contrail-non-nested-kubernetes.yaml  > non-nested-contrail.yml
 ```
 4. If any of the macros are not specified in common.env, they will have empty string assignments in the "env" ConfigMap in the generated yaml. Make sure such empty macros are removed from the yaml.
    
