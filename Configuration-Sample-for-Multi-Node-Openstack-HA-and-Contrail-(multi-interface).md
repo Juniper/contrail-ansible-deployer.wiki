@@ -1,8 +1,11 @@
 _**WHAT'S NEW:**_
 
-CONTROL_DATA_NET_LIST has been deprecated.
+CONTROL_DATA_NET_LIST has been deprecated and has been removed.
 
-kolla-ansible has parameter `network_interface`. It can be set in the global kolla section or individually for instance. For now, OPENSTACK_NODES can be set to the IP address list where Openstack services are desired on. The interface names for "network_interface" will be derived from this list. The OPENSTACK_NODES is a transitional parameter and it's better to use network_interface. This page will be fixed with changes in the code.
+The following Kolla parameters are derived automatically:
+- kolla_internal_address and network_interface are derived based on kolla_internal_vip_address if it is provided, otherwise they are derived based on an instance IP  
+- kolla_external_vip_interface  is derived based on kolla_external_vip_address if it is provided, otherwise it is set to kolla_internal_address.
+This derivation logic could be overwritten by explicitly setting of values for these variables in the kolla_global section. 
 
 
 _**NOTE:**_ If you have host-specific parameters, for example, if your interface names are different on each host, you could specify them under each role (see below). The more specific setting will take precedence. For example, if there was no "PHYSICAL_INTERFACE" setting under role "vrouter" for bms7, then it will take "eth2" from the global variable, but since there is a setting under bms7->vrouter section, it will take eno1.
@@ -82,9 +85,6 @@ contrail_configuration:
   # Use this to specify the IP addresses on each contrail node where Contrail services are to be hosted.
   # In this instance, all contrail services will run on the control-data subnet (192.168.10.0/24)
   CONTROLLER_NODES: 192.168.10.4,192.168.10.5,192.168.10.6
-
-  # Use this to specify the IP addresses on each openStack node where openstack services are to be hosted.
-  OPENSTACK_NODES: 192.168.10.1,192.168.10.2,192.168.10.3
 
   KEYSTONE_AUTH_URL_VERSION: /v3
   # Add following line for TSN Compute Node
