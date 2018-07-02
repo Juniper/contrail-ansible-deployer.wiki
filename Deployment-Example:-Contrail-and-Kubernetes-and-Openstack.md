@@ -169,6 +169,7 @@ openstack subnet create --subnet-range 10.1.1.0/24 --network net1 mysubnet1
 nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM1
 nova boot --image cirros --flavor m1.tiny --nic net-id=<UUID> VM2
 
+yum install -y git
 git clone https://github.com/virtualhops/k8s-demo
 kubectl create -f k8s-demo/po-ubuntuapp.yml
 kubectl create -f k8s-demo/rc-frontend.yml
