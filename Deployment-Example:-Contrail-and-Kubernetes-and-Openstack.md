@@ -157,20 +157,8 @@ At the end of the procedure you should also be able to connect to the Contrail w
 ## Launching & Interconnecting Tenant PODs and VMs
 
 ```
-# We are seeing issues with python client packages. Follow the solution on this URL: 
-# https://ask.openstack.org/en/question/110437/importerror-cannot-import-name-unrewindablebodyerror/
-#
-# pip uninstall -y requests
-# pip uninstall -y urllib3
-# yum remove -y python-urllib3
-# yum remove -y python-requests
-# yum install -y python-urllib3
-# yum install -y python-requests
-# 
-# Then proceed with the original recipe:
-# 
-
 yum install -y gcc python-devel wget
+pip install --upgrade pip
 pip install python-openstackclient
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
 source /etc/kolla/kolla-toolbox/admin-openrc.sh
