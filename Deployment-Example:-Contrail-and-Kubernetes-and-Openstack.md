@@ -158,7 +158,7 @@ At the end of the procedure you should also be able to connect to the Contrail w
 
 ```
 yum install -y gcc python-devel wget
-pip install --upgrade pip
+pip install --upgrade setuptools
 pip install python-openstackclient
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
 source /etc/kolla/kolla-toolbox/admin-openrc.sh
