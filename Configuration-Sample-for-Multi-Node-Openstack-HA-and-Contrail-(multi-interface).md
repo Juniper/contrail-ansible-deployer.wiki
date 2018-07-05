@@ -105,4 +105,6 @@ kolla_config:
     keystone_admin_password: <Keystone Admin Password>
 ```
 
+For more detailed information on Multi NIC definition, please refer to the following link:
+
 [General description of multinic usage](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail%27s-multi-interface-setup-in-general)
