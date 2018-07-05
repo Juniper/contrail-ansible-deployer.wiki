@@ -8,7 +8,6 @@ The following Kolla parameters are derived automatically:
 
 This derivation logic could be overwritten by explicitly setting of values for these variables in the kolla_global section. 
 
-
 _**NOTE:**_ If you have host-specific parameters, for example, if your interface names are different on each host, you could specify them under each role (see below). The more specific setting will take precedence. For example, if there was no "PHYSICAL_INTERFACE" setting under role "vrouter" for bms7, then it will take "eth2" from the global variable, but since there is a setting under bms7->vrouter section, it will take eno1.
 
 
@@ -105,3 +104,5 @@ kolla_config:
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
 ```
+
+[General description of multinic usage](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail%27s-multi-interface-setup-in-general)
