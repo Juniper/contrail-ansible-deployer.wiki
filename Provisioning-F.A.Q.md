@@ -38,61 +38,51 @@
 #### 5. ### vrouter module is not getting installed on the computes. vrouter container in error state and docker logs show the error like this: 
 
     ```
-        [srvr5] ~ # docker logs vrouter_vrouter-kernel-init_1
-        insmod: ERROR: could not insert module /opt/contrail/vrouter-kernel-modules/???/vrouter.ko: Unknown symbol in module
-        ERROR: Failed to insert vrouter kernel module
-     ```
+    [srvr5] ~ # docker logs vrouter_vrouter-kernel-init_1
+    insmod: ERROR: could not insert module /opt/contrail/vrouter-kernel-modules/???/vrouter.ko: Unknown symbol in module
+    ERROR: Failed to insert vrouter kernel module
+    ```
 
     
     **Resolution:** The vrouter module is now dependent on the host kernel being 3.10.0-862.3.2.el7.x86_64. Install this kernel version on the target nodes before running provision:
 
     ```
-        yum -y install kernel-3.10.0-862.3.2.el7.x86_64                                                                                                                                                    
-        yum update
-        reboot
+    yum -y install kernel-3.10.0-862.3.2.el7.x86_64                                                                                                                                                    
+    yum update
+    reboot
     ```
 
     Also you can just update to latest kernel - it should work. And one more option is to let contrail-ansible-deployer update your kernel:
     ```
-        contrail_configuration:
-          UPGRADE_KERNEL: true
+    contrail_configuration:
+        UPGRADE_KERNEL: true
     ```
 
 #### 6. Error retrieving container images: 
 
     ```
-      fatal: [10.87.70.19]: FAILED! => {“changed”: true, “msg”: “’Traceback (most recent call last):
-      File   \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 785, in main\\n    
-      result = bool(getattr(dw,  module.params.get(\\‘action\\‘))())\\n  
-      File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 583, in recreate_or_restart_container\\n
-      self.start_container()\\n  File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 595, in start_container\\n
-      self.pull_image()\\n  File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 445, in pull_image\\n    
-      repository=image, tag=tag, stream=True\\n
-      File \“/usr/lib/python2.7/site-packages/docker/api/image.py\“, line 175, in pull\\n
-      self._raise_for_status(response)\\n  File \“/usr/lib/python2.7/site-packages/docker/client.py\“, line 173, in _raise_for_status\\n
-      raise errors.NotFound(e, response, explanation=explanation)\\nNotFound: 404 Client Error: Not Found (\“{\“message\“:\“manifest for opencontrailnightly/contrail-openstack-ironic-notification-manager:master-centos7-ocata-bld-33 not found\“}\“)\\n’“}
-       to retry, use: --limit @/root/contrail-ansible-deployer/playbooks/install_contrail.retry
+    fatal: [10.87.70.19]: FAILED! => {“changed”: true, “msg”: “’Traceback (most recent call last):
+    File   \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 785, in main\\n    
+    result = bool(getattr(dw,  module.params.get(\\‘action\\‘))())\\n  
+    File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 583, in recreate_or_restart_container\\n
+    self.start_container()\\n  File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 595, in start_container\\n
+    self.pull_image()\\n  File \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 445, in pull_image\\n    
+    repository=image, tag=tag, stream=True\\n
+    File \“/usr/lib/python2.7/site-packages/docker/api/image.py\“, line 175, in pull\\n
+    self._raise_for_status(response)\\n  File \“/usr/lib/python2.7/site-packages/docker/client.py\“, line 173, in _raise_for_status\\n
+    raise errors.NotFound(e, response, explanation=explanation)\\nNotFound: 404 Client Error: Not Found (\“{\“message\“:\“manifest for opencontrailnightly/contrail-openstack-ironic-notification-manager:master-centos7-ocata-bld-33 not found\“}\“)\\n’“}
+     to retry, use: --limit @/root/contrail-ansible-deployer/playbooks/install_contrail.retry
     ```
 
     **Resolution:** Check CONTRAIL_VERSION. It should have a valid tag that is found here: [opencontrailnightly tags](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
 
 #### 7. Seeing this error: 
     ```
-      2018-03-21 00:47:16,884 p=16999 u=root |  TASK [iscsi : Ensuring config directories exist] *********************************************************************************************************************************
+    2018-03-21 00:47:16,884 p=16999 u=root |  TASK [iscsi : Ensuring config directories exist] *********************************************************************************************************************************
 
-      2018-03-21 00:47:16,959 p=16999 u=root |  fatal: [10.0.0.4]: FAILED! => {"msg": "The conditional check 
-      'inventory_hostname in groups['compute'] or inventory_hostname in groups['storage']' failed. The error was: 
-      error while evaluating conditional (inventory_hostname in groups['compute'] or inventory_hostname in 
-      groups['storage']): Unable to look up a name or access an attribute in template string ({% if 
-      inventory_hostname in groups['compute'] or inventory_hostname in groups['storage'] %} True {% else %} False 
-      {% endif %}).\nMake sure your variable name does not contain invalid characters like '-': argument of type 
-      'StrictUndefined' is not iterable\n\nThe error appears to have been in '/root/contrail-kolla-
-      ansible/ansible/roles/iscsi/tasks/config.yml': line 2, column 3, but may\nbe elsewhere in the file depending 
-      on the exact syntax problem.\n\nThe offending line appears to be:\n\n---\n- name: Ensuring config 
-      directories exist\n  ^ here\n"}
+    2018-03-21 00:47:16,959 p=16999 u=root |  fatal: [10.0.0.4]: FAILED! => {"msg": "The conditional check 'inventory_hostname in groups['compute'] or inventory_hostname in groups['storage']' failed. The error was: error while evaluating conditional (inventory_hostname in groups['compute'] or inventory_hostname in groups['storage']): Unable to look up a name or access an attribute in template string ({% if inventory_hostname in groups['compute'] or inventory_hostname in groups['storage'] %} True {% else %} False {% endif %}).\nMake sure your variable name does not contain invalid characters like '-': argument of type 'StrictUndefined' is not iterable\n\nThe error appears to have been in '/root/contrail-kolla-ansible/ansible/roles/iscsi/tasks/config.yml': line 2, column 3, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n---\n- name: Ensuring config directories exist\n  ^ here\n"}
 
-      2018-03-21 00:47:16,961 p=16999 u=root |        to retry, use: --limit @/root/contrail-ansible-
-      deployer/playbooks/install_contrail.retry
+    2018-03-21 00:47:16,961 p=16999 u=root |        to retry, use: --limit @/root/contrail-ansible-deployer/playbooks/install_contrail.retry
     ```
 
     **Resolution:**: This is a result of the recent change done via [Bug #1756133](https://review.opencontrail.org/#/c/40680/) There is a use-case where vrouter needs to be provisioned without being accompanied by nova-compute. So the "openstack_compute" is not automatically inferred when "vrouter" role is specified. The "openstack_compute" role needs to be explicitly stated along with "vrouter" 
@@ -106,15 +96,15 @@
     The /etc/kolla/kolla-toolbox directory of the base host on which openstack containers are running is mounted and accessible as /var/lib/kolla/config_files from inside the kolla_toolbox container. In case the user needs other files when executing openstack commands (for example 'openstack image create' will need image file), then the user can copy the relevant files into the /etc/kolla/kolla-toolbox directory of the base host and then use them inside the container. The way to run openstack commands is as follows:
 
     ```
-        # ON BASE HOST OF OPENSTACK CONTROL NODE
-        cd /etc/kolla/kolla-toolbox
-        wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
+    # ON BASE HOST OF OPENSTACK CONTROL NODE
+    cd /etc/kolla/kolla-toolbox
+    wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
 
-        docker exec -it kolla_toolbox bash
-        # NOW YOU ARE INSIDE THE KOLLA_TOOLBOX CONTAINER
-        (kolla-toolbox)[ansible@server1 /]$ source /var/lib/kolla/config_files/admin-openrc.sh
-        (kolla-toolbox)[ansible@server1 /]$ cd /var/lib/kolla/config_files
-        (kolla-toolbox)[ansible@server1 /var/lib/kolla/config_files]$ openstack image create cirros2 --disk-format qcow2 --public --container-format bare --file cirros-0.4.0-x86_64-disk.img
+    docker exec -it kolla_toolbox bash
+    # NOW YOU ARE INSIDE THE KOLLA_TOOLBOX CONTAINER
+    (kolla-toolbox)[ansible@server1 /]$ source /var/lib/kolla/config_files/admin-openrc.sh
+    (kolla-toolbox)[ansible@server1 /]$ cd /var/lib/kolla/config_files
+    (kolla-toolbox)[ansible@server1 /var/lib/kolla/config_files]$ openstack image create cirros2 --disk-format qcow2 --public --container-format bare --file cirros-0.4.0-x86_64-disk.img
         +------------------+------------------------------------------------------+
         | Field            | Value                                                |
         +------------------+------------------------------------------------------+
@@ -137,34 +127,32 @@
         | virtual_size     | None                                                 |
         | visibility       | public                                               |
         +------------------+------------------------------------------------------+
-        (kolla-toolbox)[ansible@server1 /var/lib/kolla/config_files]$ openstack image list
+    (kolla-toolbox)[ansible@server1 /var/lib/kolla/config_files]$ openstack image list
         +--------------------------------------+---------+--------+
         | ID                                   | Name    | Status |
         +--------------------------------------+---------+--------+
         | e672b536-0796-47b3-83a6-df48a5d074be | cirros2 | active |
         | 57e6620e-796a-40ee-ae6e-ea1daa253b6c | cirros2 | active |
         +--------------------------------------+---------+--------+
-
-
     ```
 
 #### 10. Failure to deploy redis with the following error:
 
     ```
-        The conditional check 'roles[instance_name].webui is defined or roles[instance_name].analytics is defined' failed.
-        
-        }
-        2018-04-21 15:27:24,288 p=23225 u=root | Read vars_file '{{ hostvars['localhost'].config_file }}'
-        2018-04-21 15:27:24,289 p=23225 u=root | TASK [install_contrail : create /etc/contrail/redis] *******************************************************************************************************************************************************************
-        2018-04-21 15:27:24,289 p=23225 u=root | task path: /var/contrail-ansible-deployer/playbooks/roles/install_contrail/tasks/create_redis.yml:2
-        2018-04-21 15:27:24,379 p=23225 u=root | Read vars_file '{{ hostvars['localhost'].config_file }}'
-        2018-04-21 15:27:24,391 p=23225 u=root | fatal: [10.87.129.234]: FAILED! => {
-            "msg": "The conditional check 'roles[instance_name].webui is defined or roles[instance_name].analytics is defined' failed. The error was: error while evaluating conditional (roles[instance_name].webui is defined or roles[instance_name].analytics is defined): 'dict object' has no attribute u'bms2'\n\nThe error appears to have been in '/var/contrail-ansible-deployer/playbooks/roles/install_contrail/tasks/create_redis.yml': line 2, column 3, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n---\n- name: create /etc/contrail/redis\n ^ here\n"
-        }
-        2018-04-21 15:27:24,491 p=23225 u=root | Read vars_file '{{ hostvars['localhost'].config_file }}'
-        2018-04-21 15:27:24,498 p=23225 u=root | fatal: [10.87.140.154]: FAILED! => {
-            "msg": "The conditional check 'roles[instance_name].webui is defined or roles[instance_name].analytics is defined' failed. The error was: error while evaluating conditional (roles[instance_name].webui is defined or roles[instance_name].analytics is defined): 'dict object' has no attribute u'bms3'\n\nThe error appears to have been in '/var/contrail-ansible-deployer/playbooks/roles/install_contrail/tasks/create_redis.yml': line 2, column 3, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n---\n- name: create /etc/contrail/redis\n ^ here\n"
-        }
+    The conditional check 'roles[instance_name].webui is defined or roles[instance_name].analytics is defined' failed.
+    
+    }
+    2018-04-21 15:27:24,288 p=23225 u=root | Read vars_file '{{ hostvars['localhost'].config_file }}'
+    2018-04-21 15:27:24,289 p=23225 u=root | TASK [install_contrail : create /etc/contrail/redis] *******************************************************************************************************************************************************************
+    2018-04-21 15:27:24,289 p=23225 u=root | task path: /var/contrail-ansible-deployer/playbooks/roles/install_contrail/tasks/create_redis.yml:2
+    2018-04-21 15:27:24,379 p=23225 u=root | Read vars_file '{{ hostvars['localhost'].config_file }}'
+    2018-04-21 15:27:24,391 p=23225 u=root | fatal: [10.87.129.234]: FAILED! => {
+        "msg": "The conditional check 'roles[instance_name].webui is defined or roles[instance_name].analytics is defined' failed. The error was: error while evaluating conditional (roles[instance_name].webui is defined or roles[instance_name].analytics is defined): 'dict object' has no attribute u'bms2'\n\nThe error appears to have been in '/var/contrail-ansible-deployer/playbooks/roles/install_contrail/tasks/create_redis.yml': line 2, column 3, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n---\n- name: create /etc/contrail/redis\n ^ here\n"
+    }
+    2018-04-21 15:27:24,491 p=23225 u=root | Read vars_file '{{ hostvars['localhost'].config_file }}'
+    2018-04-21 15:27:24,498 p=23225 u=root | fatal: [10.87.140.154]: FAILED! => {
+        "msg": "The conditional check 'roles[instance_name].webui is defined or roles[instance_name].analytics is defined' failed. The error was: error while evaluating conditional (roles[instance_name].webui is defined or roles[instance_name].analytics is defined): 'dict object' has no attribute u'bms3'\n\nThe error appears to have been in '/var/contrail-ansible-deployer/playbooks/roles/install_contrail/tasks/create_redis.yml': line 2, column 3, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n---\n- name: create /etc/contrail/redis\n ^ here\n"
+    }
     ```
 
     *Resolution*: This is caused by code incompatible with 2.5.1.0 version of Ansible. Please stick to ansible-2.4.2.0 to avoid this issue for now until we fix the code to work with the latest version of Ansible.
@@ -176,9 +164,9 @@
   - set another threshold value:
 
     ```
-        contrail_configuration:
-            CONFIG_NODEMGR__DEFAULTS__minimum_diskGB: "2"
-            DATABASE_NODEMGR__DEFAULTS__minimum_diskGB: "2"
+    contrail_configuration:
+        CONFIG_NODEMGR__DEFAULTS__minimum_diskGB: "2"
+        DATABASE_NODEMGR__DEFAULTS__minimum_diskGB: "2"
     ``` 
 
 
@@ -187,8 +175,8 @@
     Java memory can be limited with next statement in configuration:
 
     ```
-        contrail_configuration:
-            JVM_EXTRA_OPTS: "-Xms1g -Xmx2g"
+    contrail_configuration:
+        JVM_EXTRA_OPTS: "-Xms1g -Xmx2g"
     ``` 
 
     Also this statement can be applied only to configdb role or different memory options can be applied to configdb and analyticsdb roles in instances definition.
