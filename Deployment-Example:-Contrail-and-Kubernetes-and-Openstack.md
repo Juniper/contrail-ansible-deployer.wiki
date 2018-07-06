@@ -28,7 +28,7 @@ A similar procedure exists for a setup where functions run directly on BMS, or o
 
 ## Preparing the BMS
 
-The server is installed with Centos 7.4. Here are some preparation steps:
+The server is installed with Centos 7.5. Here are some preparation steps:
 
 ```
 yum install -y epel-release
@@ -105,7 +105,6 @@ contrail_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
   UPGRADE_KERNEL: true
-  RABBITMQ_NODE_PORT: 5673
   AUTH_MODE: keystone
   KEYSTONE_AUTH_URL_VERSION: /v3
   KEYSTONE_AUTH_ADMIN_PASSWORD: contrail123
@@ -134,7 +133,7 @@ The deployment takes just five steps:
 ansible-playbook -i inventory/ playbooks/provision_instances.yml
 ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/configure_instances.yml
 ansible-playbook -i inventory/ playbooks/install_openstack.yml
-ansible-playbook -i inventory/ playbooks/install_k8s.yml
+ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_k8s.yml
 ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yml
 ```
 ***TIP***: Empty the /root/.ssh/known_hosts if you need to redeploy.
