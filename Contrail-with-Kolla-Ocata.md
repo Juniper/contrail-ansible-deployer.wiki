@@ -8,7 +8,7 @@ Deploying Kolla containers using contrail-kolla-ansible and contrail containers 
 
 # 1. Setup base host
 
-The steps given below assume a **Centos 7.4** base host. 
+The steps given below assume a **Centos 7.5** base host. 
 
 #### 1.1 Install Ansible 
 
@@ -51,7 +51,6 @@ instances:
       openstack:
       openstack_compute:  
 contrail_configuration:
-  RABBITMQ_NODE_PORT: 5673
   AUTH_MODE: keystone
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
@@ -94,13 +93,11 @@ contrail_configuration:
   CONTRAIL_VERSION: latest
   CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: <Gateway IP>
-  RABBITMQ_NODE_PORT: 5673
   AUTH_MODE: keystone
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
   kolla_globals:
     kolla_internal_vip_address: <Internal VIP>
-    contrail_api_interface_address: <Contrail API Addr>
     enable_haproxy: no
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
