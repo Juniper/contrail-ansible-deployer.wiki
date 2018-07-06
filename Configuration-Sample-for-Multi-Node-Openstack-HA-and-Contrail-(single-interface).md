@@ -1,4 +1,4 @@
-
+Here is example of HA deployment on single interface.
 
 ```
 provider_config:
@@ -70,7 +70,7 @@ contrail_configuration:
   # Optional: Will be derived to mgmt IP list if not specified
   CONTROLLER_NODES: 10.0.0.4,10.0.0.5,10.0.0.6
   CLOUD_ORCHESTRATOR: openstack
-  RABBITMQ_NODE_PORT: 5673
+  # Optinal: default gw will be used
   VROUTER_GATEWAY: 10.0.0.254
   # Optional: The IP where the nova api service is running. Derived to be same as kolla_internal_vip_address
   IPFABRIC_SERVICE_HOST: <Service Host IP>
@@ -83,9 +83,6 @@ kolla_config:
     # Refer to the kolla documentation for more info.
     # (https://github.com/openstack/kolla-ansible/blob/stable/ocata/etc/kolla/globals.yml#L26)
     kolla_internal_vip_address: 10.0.0.100
-
-    # This should be the IP address hosting the Contrail API server.
-    contrail_api_interface_address: 10.0.0.4
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
 
