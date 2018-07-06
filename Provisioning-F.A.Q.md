@@ -55,7 +55,7 @@
     Also you can just update to latest kernel - it should work. And one more option is to let contrail-ansible-deployer update your kernel:
     ```
         contrail_configuration:
-          UPGRADE_KERNEL: true    
+          UPGRADE_KERNEL: true
     ```
 
 6. ### Error retrieving container images: 
@@ -168,3 +168,27 @@ The conditional check 'roles[instance_name].webui is defined or roles[instance_n
 ```
 
 *Resolution*: This is caused by code incompatible with 2.5.1.0 version of Ansible. Please stick to ansible-2.4.2.0 to avoid this issue for now until we fix the code to work with the latest version of Ansible.
+
+
+11. Observing Cassandra's state like 'Disk for DB is too low.':
+
+  - increase disk to more than 256Gb
+  - set another threshold value:
+
+    ```
+        contrail_configuration:
+            CONFIG_NODEMGR__DEFAULTS__minimum_diskGB: "2"
+            DATABASE_NODEMGR__DEFAULTS__minimum_diskGB: "2"
+    ``` 
+
+
+12. VM for controller has 16Gb or less (demo version). Setup is not stable. All memory is consumed by several Java apps:
+
+    Java memory can be limited with next statement in configuration:
+
+    ```
+        contrail_configuration:
+            JVM_EXTRA_OPTS: "-Xms1g -Xmx2g"
+    ``` 
+
+    Also this statement can be applied only to configdb role or different memory options can be applied to configdb and analyticsdb roles in instances definition.
