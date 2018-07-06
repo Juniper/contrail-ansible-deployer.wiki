@@ -23,7 +23,7 @@ In Non-nested mode Kubernetes cluster is provisioned side by side with Openstack
        systemctl daemon-reload; systemctl restart kubelet.service       
 ```
 
-5. Provision additional worker Kubernetes virtual machines (with CentOS 7.4 OS) and join them to the Kubernetes cluster provisioned above.
+5. Provision additional worker Kubernetes virtual machines (with CentOS 7.5 OS) and join them to the Kubernetes cluster provisioned above.
 
 # __Provision__
 Follow these steps to provision Contrail Kubernetes cluster side   
