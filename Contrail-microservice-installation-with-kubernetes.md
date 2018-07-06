@@ -1,7 +1,7 @@
 
-* Re-image node to centos 7.4 :
+* Re-image node to centos 7.5 :
 ``` 
-/cs-shared/server-manager/client/server-manager reimage --server_id <Server ID> centos-7.4
+/cs-shared/server-manager/client/server-manager reimage --server_id <Server ID> centos-7.5
 ```
 
 * Install required/useful tools
@@ -52,10 +52,6 @@ contrail_configuration:
   CONTRAIL_VERSION: latest
   KUBERNETES_CLUSTER_PROJECT: {}
 ```
-* Turn swap off:
-``` 
-swapoff -a
-```
 
 * Run Configure
 ```
@@ -64,6 +60,6 @@ ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/configure_in
 
 * Run Install
 ```
-ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_contrail.yml
 ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_k8s.yml
+ansible-playbook -e orchestrator=kubernetes -i inventory/ playbooks/install_contrail.yml
 ```
