@@ -1,4 +1,4 @@
-1. Seeing error below:
+#### 1. Seeing error below:
    ```
    [root@a6s14 contrail-ansible-deployer]# ansible-playbook -i inventory/ -e orchestrator=vcenter  playbooks/install_openstack.yml
    ...
@@ -13,7 +13,7 @@
    ansible-playbook -i inventory/ playbooks/configure_instances.yml
    ```
 
-2. Seeing error below:
+#### 2. Seeing error below:
    ```
    TASK [memcached : Copying over config.json files for services] *******************************************************************************************************************************
    task path: /root/contrail-kolla-ansible/ansible/roles/memcached/tasks/config.yml:10
@@ -26,16 +26,16 @@
 
    **Resolution:** Check if you have specified the right values for "network_interface" under "kolla_globals" section in your instances.yaml file. This interface must have an IP address.
 
-3. How to specify host specific parameters (for example, the interface names are different for the different servers in the cluster)?
+#### 3. How to specify host specific parameters (for example, the interface names are different for the different servers in the cluster)?
 
    **Resolution:** Check [the example here](https://github.com/Juniper/contrail-ansible-deployer/wiki/Configuration-Sample-for-Multi-Node-Openstack-HA-and-Contrail-(multi-interface)).
 
-4. Containers are not accessible (pulled) from private registry given as "CONTAINER_REGISTRY".
+#### 4. Containers are not accessible (pulled) from private registry given as "CONTAINER_REGISTRY".
 
     **Resolution:** Check that "REGISTRY_PRIVATE_INSECURE" is set to True. Example here:
-  [Sample instances.yaml](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Kolla-Ocata#13-configure-necessary-parameters-configinstancesyaml-under-appropriate-parameters)
+    [Sample instances.yaml](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Kolla-Ocata#13-configure-necessary-parameters-configinstancesyaml-under-appropriate-parameters)
 
-5. ### vrouter module is not getting installed on the computes. vrouter container in error state and docker logs show the error like this: 
+#### 5. ### vrouter module is not getting installed on the computes. vrouter container in error state and docker logs show the error like this: 
 
     ```
         [srvr5] ~ # docker logs vrouter_vrouter-kernel-init_1
@@ -58,9 +58,9 @@
           UPGRADE_KERNEL: true
     ```
 
-6. ### Error retrieving container images: 
-   
-   ```
+#### 6. Error retrieving container images: 
+
+    ```
       fatal: [10.87.70.19]: FAILED! => {“changed”: true, “msg”: “’Traceback (most recent call last):
       File   \“/tmp/ansible_x7Zn20/ansible_module_kolla_docker.py\“, line 785, in main\\n    
       result = bool(getattr(dw,  module.params.get(\\‘action\\‘))())\\n  
@@ -72,12 +72,12 @@
       self._raise_for_status(response)\\n  File \“/usr/lib/python2.7/site-packages/docker/client.py\“, line 173, in _raise_for_status\\n
       raise errors.NotFound(e, response, explanation=explanation)\\nNotFound: 404 Client Error: Not Found (\“{\“message\“:\“manifest for opencontrailnightly/contrail-openstack-ironic-notification-manager:master-centos7-ocata-bld-33 not found\“}\“)\\n’“}
        to retry, use: --limit @/root/contrail-ansible-deployer/playbooks/install_contrail.retry
-   ```
+    ```
 
-   **Resolution:** Check CONTRAIL_VERSION. It should have a valid tag that is found here: [opencontrailnightly tags](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
+    **Resolution:** Check CONTRAIL_VERSION. It should have a valid tag that is found here: [opencontrailnightly tags](https://hub.docker.com/r/opencontrailnightly/contrail-nodemgr/tags/)
 
-7. ### Seeing this error: 
-   ```
+#### 7. Seeing this error: 
+    ```
       2018-03-21 00:47:16,884 p=16999 u=root |  TASK [iscsi : Ensuring config directories exist] *********************************************************************************************************************************
 
       2018-03-21 00:47:16,959 p=16999 u=root |  fatal: [10.0.0.4]: FAILED! => {"msg": "The conditional check 
@@ -93,17 +93,17 @@
 
       2018-03-21 00:47:16,961 p=16999 u=root |        to retry, use: --limit @/root/contrail-ansible-
       deployer/playbooks/install_contrail.retry
-   ```
+    ```
 
-**Resolution:**: This is a result of the recent change done via [Bug #1756133](https://review.opencontrail.org/#/c/40680/) There is a use-case where vrouter needs to be provisioned without being accompanied by nova-compute. So the "openstack_compute" is not automatically inferred when "vrouter" role is specified. The "openstack_compute" role needs to be explicitly stated along with "vrouter" 
+    **Resolution:**: This is a result of the recent change done via [Bug #1756133](https://review.opencontrail.org/#/c/40680/) There is a use-case where vrouter needs to be provisioned without being accompanied by nova-compute. So the "openstack_compute" is not automatically inferred when "vrouter" role is specified. The "openstack_compute" role needs to be explicitly stated along with "vrouter" 
 
-8. ### Why do I need haproxy and virtual IP on a single openstack cluster?
+#### 8. Why do I need haproxy and virtual IP on a single openstack cluster?
 
     By default all openstack services will listen on the IP/interface provided by kolla_internal_vip_address/network_interface variables under the "kolla_globals" section. This will in most cases correspond to the ctrl-data network. Note that this will mean even horizon will now only run on ctrl-data network only. The only way kolla provides access to horizon on the management network is by using haproxy and keepalived. Enabling keepalived in turn means that a virtual IP is required for VRRP which cannot be the interface IP itself. There is no way to enable haproxy without enabling keepalived using kolla configuration parameters. This is the reason you need to provide two virtual IP address one on management (kolla_external_vip_address) and one on ctrl-data-network (kolla_internal_vip_address). Once this is given, horizon will be accessible on the management network via the kolla_external_vip_address.
 
-9. ### How to use the kolla_toolbox container to run openstack CLI commands
+#### 9. How to use the kolla_toolbox container to run openstack CLI commands
 
-   The /etc/kolla/kolla-toolbox directory of the base host on which openstack containers are running is mounted and accessible as /var/lib/kolla/config_files from inside the kolla_toolbox container. In case the user needs other files when executing openstack commands (for example 'openstack image create' will need image file), then the user can copy the relevant files into the /etc/kolla/kolla-toolbox directory of the base host and then use them inside the container. The way to run openstack commands is as follows:
+    The /etc/kolla/kolla-toolbox directory of the base host on which openstack containers are running is mounted and accessible as /var/lib/kolla/config_files from inside the kolla_toolbox container. In case the user needs other files when executing openstack commands (for example 'openstack image create' will need image file), then the user can copy the relevant files into the /etc/kolla/kolla-toolbox directory of the base host and then use them inside the container. The way to run openstack commands is as follows:
 
     ```
         # ON BASE HOST OF OPENSTACK CONTROL NODE
@@ -148,9 +148,9 @@
 
     ```
 
-10. Failure to deploy redis with the following error:
+#### 10. Failure to deploy redis with the following error:
 
-```
+    ```
 The conditional check 'roles[instance_name].webui is defined or roles[instance_name].analytics is defined' failed.
 
 }
@@ -165,12 +165,12 @@ The conditional check 'roles[instance_name].webui is defined or roles[instance_n
 2018-04-21 15:27:24,498 p=23225 u=root | fatal: [10.87.140.154]: FAILED! => {
     "msg": "The conditional check 'roles[instance_name].webui is defined or roles[instance_name].analytics is defined' failed. The error was: error while evaluating conditional (roles[instance_name].webui is defined or roles[instance_name].analytics is defined): 'dict object' has no attribute u'bms3'\n\nThe error appears to have been in '/var/contrail-ansible-deployer/playbooks/roles/install_contrail/tasks/create_redis.yml': line 2, column 3, but may\nbe elsewhere in the file depending on the exact syntax problem.\n\nThe offending line appears to be:\n\n---\n- name: create /etc/contrail/redis\n ^ here\n"
 }
-```
+    ```
 
-*Resolution*: This is caused by code incompatible with 2.5.1.0 version of Ansible. Please stick to ansible-2.4.2.0 to avoid this issue for now until we fix the code to work with the latest version of Ansible.
+    *Resolution*: This is caused by code incompatible with 2.5.1.0 version of Ansible. Please stick to ansible-2.4.2.0 to avoid this issue for now until we fix the code to work with the latest version of Ansible.
 
 
-11. Observing Cassandra's state like 'Disk for DB is too low.':
+#### 11. Observing Cassandra's state like 'Disk for DB is too low.':
 
   - increase disk to more than 256Gb
   - set another threshold value:
@@ -182,7 +182,7 @@ The conditional check 'roles[instance_name].webui is defined or roles[instance_n
     ``` 
 
 
-12. VM for controller has 16Gb or less (demo version). Setup is not stable. All memory is consumed by several Java apps:
+#### 12. VM for controller has 16Gb or less (demo version). Setup is not stable. All memory is consumed by several Java apps:
 
     Java memory can be limited with next statement in configuration:
 
