@@ -168,10 +168,11 @@ The conditional check 'roles[instance_name].webui is defined or roles[instance_n
 
 ```
 contrail_configuration:
-    CONFIG_NODEMGR__DEFAULTS__minimum_diskGB: "2"
+    CONFIG_DTABASE_NODEMGR__DEFAULTS__minimum_diskGB: "2"
     DATABASE_NODEMGR__DEFAULTS__minimum_diskGB: "2"
 ``` 
 
+For 5.0.0 release you need to specify CONFIG_NODEMGR__DEFAULTS__minimum_diskGB instead of CONFIG_DTABASE_NODEMGR__DEFAULTS__minimum_diskGB
 
 #### 12. VM for controller has 16Gb or less (demo version). Setup is not stable. All memory is consumed by several Java apps:
 
