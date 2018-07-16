@@ -47,6 +47,30 @@ insmod: ERROR: could not insert module /opt/contrail/vrouter-kernel-modules/???/
 ERROR: Failed to insert vrouter kernel module
 ```
 
+or logs in dmesg like this:
+
+```
+[161758.854712] entrypoint.sh (19521): drop_caches: 2
+[161758.861953] vrouter: Unknown symbol __x86_indirect_thunk_r15 (err 0)
+[161758.862025] vrouter: Unknown symbol __x86_indirect_thunk_r11 (err 0)
+[161758.862043] vrouter: Unknown symbol __x86_indirect_thunk_rax (err 0)
+[161758.862047] vrouter: disagrees about version of symbol napi_complete_done
+[161758.862049] vrouter: Unknown symbol napi_complete_done (err -22)
+[161758.862113] vrouter: Unknown symbol __x86_indirect_thunk_rdx (err 0)
+[161758.862158] vrouter: Unknown symbol __x86_indirect_thunk_r14 (err 0)
+[161758.862203] vrouter: Unknown symbol __x86_indirect_thunk_r13 (err 0)
+[161758.862216] vrouter: disagrees about version of symbol __ethtool_get_link_ksettings
+[161758.862218] vrouter: Unknown symbol __ethtool_get_link_ksettings (err -22)
+[161758.862240] vrouter: Unknown symbol __x86_indirect_thunk_r10 (err 0)
+[161758.862287] vrouter: Unknown symbol ether_setup_rh (err 0)
+[161758.862306] vrouter: Unknown symbol __x86_indirect_thunk_rcx (err 0)
+[161758.862327] vrouter: Unknown symbol __x86_indirect_thunk_r9 (err 0)
+[161758.862358] vrouter: Unknown symbol __x86_indirect_thunk_r12 (err 0)
+[161758.862381] vrouter: Unknown symbol napi_schedule_prep (err 0)
+[161758.862444] vrouter: Unknown symbol genl_register_family (err 0)
+[161758.862467] vrouter: Unknown symbol __x86_indirect_thunk_r8 (err 0)
+```
+
 **Resolution:** The vrouter module is now dependent on the host kernel being 3.10.0-862.3.2.el7.x86_64. Install this kernel version on the target nodes before running provision:
 
 ```
