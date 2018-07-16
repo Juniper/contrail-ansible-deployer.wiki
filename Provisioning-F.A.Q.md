@@ -193,3 +193,19 @@ contrail_configuration:
 
 Also this statement can be applied only to configdb role or different memory options can be applied to configdb and analyticsdb roles in instances definition.
 
+
+#### 13. libvirt container couldn't be started:
+
+```
+------------------------------------------------------------------------------
++ ./tools/deployment/common/wait-for-pods.sh openstack
+containers failed to start.
+NAME                                  READY     STATUS             RESTARTS   AGE       IP            NODE
+...
+libvirt-8dhtx                         0/1       CrashLoopBackOff   13         43m       172.17.0.1    ubuntu-2
+nova-compute-default-z8qvb            0/1       CrashLoopBackOff   4          15m       172.17.0.1    ubuntu-2
+...
+------------------------------------------------------------------------------
+```
+
+**Resolution:** Please check if libvirtd present on the host and remove it there. More than one instance of libvirtd is not supported.
