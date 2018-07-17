@@ -18,7 +18,7 @@ Just click on this button to create the stack:
 <a href="https://console.aws.amazon.com/cloudformation/#/stacks/new?stackName=contrail-k8s&amp;templateURL=https://s3.eu-west-2.amazonaws.com/contrail-templates/aws-cloudformation-template.yaml" target="_blank"><img alt="Launch Stack" src="https://cdn.rawgit.com/buildkite/cloudformation-launch-stack-button-svg/master/launch-stack.svg"></a>
 
 1. Click Next. Give a name to the stack.
-2. Leave the AnsibleDeployerCommit to the default value: latest
+2. Leave the AnsibleDeployerCommit to the default value: master
 3. Set the AnsibleDeployerConfigURL to this URL: https://s3.eu-west-2.amazonaws.com/contrail-k8s-workshop/aws-k8s-config.yaml
 4. Leave the AnsibleOrchestrator at its default value (kubernetes).
 5. Set InstallContrail to Yes.
