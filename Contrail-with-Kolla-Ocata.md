@@ -56,6 +56,8 @@ contrail_configuration:
 kolla_config:
   kolla_globals:
     enable_haproxy: no
+    enable_ironic: "no"
+    enable_swift: "no"
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
 ```
@@ -99,6 +101,8 @@ kolla_config:
   kolla_globals:
     kolla_internal_vip_address: <Internal VIP>
     enable_haproxy: no
+    enable_ironic: "no"
+    enable_swift: "no"
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
 ```
