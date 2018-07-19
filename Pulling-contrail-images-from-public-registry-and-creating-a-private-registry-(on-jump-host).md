@@ -82,10 +82,10 @@ export CONTAINER_IMAGE_DIR="/var/tmp/container_images"
 ```bash
 !/bin/#!/usr/bin/env bash
 
-touch /var/tmp/create_private_registry_repo.sh
-chmod +x /var/tmp/create_private_registry_repo.sh
+touch /var/tmp/push_images_to_private_registry_repo.sh
+chmod +x /var/tmp/push_images_to_private_registry_repo.sh
 
-cat > /var/tmp/create_private_registry_repo.sh << "EOF"
+cat > /var/tmp/push_images_to_private_registry_repo.sh << "EOF"
 cd $CONTAINER_IMAGE_DIR
 
 for filename in *.tgz; do
@@ -104,6 +104,11 @@ for filename in *.tgz; do
 done
 
 EOF
+```
+
+Run this script
+```bash
+/var/tmp/push_images_to_private_registry_repo.sh
 ```
 
 Now you should be able to pull all the images using <jump_host_IP>:5000/<container_image_name>:<contrail_tag>
