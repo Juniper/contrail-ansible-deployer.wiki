@@ -21,6 +21,8 @@ cd contrail-ansible-deployer
 ```
 Sample config/instances.yaml
 
+global_configuration:
+  CONTAINER_REGISTRY: opencontrailnightly
 provider_config:
   bms:
    ssh_pwd: <Password>
