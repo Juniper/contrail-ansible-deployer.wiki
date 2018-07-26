@@ -20,14 +20,10 @@ instances:
     ip: 10.0.0.1
 contrail_configuration:
   # here is API IP
-  CONTROLLER_NODES: 10.0.0.1
+  CONTROLLER_NODES: 172.16.0.1
   # here is CTRL/DATA IP
   CONTROL_NODES: 192.168.0.1
 ```
 
 PHYSICAL_INTERFACE can be omitted in configuration. It will be derived inside each instance of vrouter-agent by evaluating the network path to IP-s from CONTROL_NODES list.
 
-**Known issues:**
-
-* Due to constraints in contrail-ansible-deployer in most cases API and MGMT network should be the same network.
-This restriction comes from creation of /etc/hosts. This file is created from IP-s that is specified in instances dictionary. But services try to do reverse-DNS requests with API IP-s and fails. If DNS is configured correctly in your deployment then different network for API and MGMT can be used.
