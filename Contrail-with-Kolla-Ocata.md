@@ -27,7 +27,9 @@ cd contrail-ansible-deployer
 
 #### 1.3 Configure necessary parameters config/instances.yaml under appropriate parameters
 
-Here's the bare minimal configuration for single node, single interface all-in-one cluster. 
+Here's the bare minimal configuration for single node, single interface all-in-one cluster.
+
+For a multi-interface setup, refer here for [recommended configurations](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail's-multi-interface-setup-in-general): 
 
 ```
 provider_config:
