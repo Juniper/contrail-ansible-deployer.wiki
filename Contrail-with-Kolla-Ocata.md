@@ -101,10 +101,9 @@ contrail_configuration:
   KEYSTONE_AUTH_URL_VERSION: /v3
 kolla_config:
   kolla_globals:
-    kolla_internal_vip_address: <Internal VIP>
     enable_haproxy: no
-    enable_ironic: "no"
-    enable_swift: "no"
+    enable_ironic: no
+    enable_swift: no
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
 ```
