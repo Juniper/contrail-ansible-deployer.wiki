@@ -67,7 +67,7 @@ EOF
 *Note* if you are running this script on macos, make sure that you install grep using `brew install grep`. Default grep does not support perl regex option
 
 ```bash
-./var/tmp/pull_containers_from_public_repo.sh
+/var/tmp/pull_containers_from_public_repo.sh
 ```
 
 ### Copy packaged container image files
