@@ -13,6 +13,7 @@
 ```bash
 export CONTRAIL_PUBLIC_REGSITRY="hub.juniper.net/contrail"
 export CONTRAIL_VERSION="5.0.0-0.40-ocata"
+export COMMAND_NEEDED="true"
 ```
 
 ##### Copy pull_containers_from_public_repo.sh script to a file
@@ -27,6 +28,15 @@ cat > /var/tmp/pull_containers_from_public_repo.sh << "EOF"
 cd /var/tmp/; git clone https://github.com/Juniper/contrail-ansible-deployer.git -b R5.0
 
 contrail_image_list=$(grep -R -Po "(?<={{ container_registry }}\/)[^\/]+(?=:{{ contrail_version_tag }})" ./contrail-ansible-deployer --no-filename | grep -v "^{{ ")
+
+VROUTER_INIT_IMAGES=" contrail-vrouter-kernel-build-init contrail-vrouter-kernel-init"
+contrail_image_list+=$VROUTER_INIT_IMAGES
+
+COMMAND_NEEDED=="${COMMAND_NEEDED:-true}"
+if [[ "$COMMAND_NEEDED" == "true" ]]; then
+  COMMAND_IMAGES=" contrail-command contrail-command-deployer"
+  contrail_image_list+=$COMMAND_IMAGES
+fi
 
 CONTRAIL_PUBLIC_REGSITRY=${CONTRAIL_PUBLIC_REGSITRY:-"hub.juniper.net/contrail"}
 CONTRAIL_VERSION=${CONTRAIL_VERSION:="5.0.0-0.40-ocata"}
@@ -53,6 +63,8 @@ EOF
 ```
 
 ##### Run pull_containers_from_public_repo.sh script
+
+*Note* if you are running this script on macos, make sure that you install grep using `brew install grep`. Default grep does not support perl regex option
 
 ```bash
 ./var/tmp/pull_containers_from_public_repo.sh
