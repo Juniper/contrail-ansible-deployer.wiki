@@ -32,7 +32,7 @@ contrail_image_list=$(grep -R -Po "(?<={{ container_registry }}\/)[^\/]+(?=:{{ c
 VROUTER_INIT_IMAGES=" contrail-vrouter-kernel-build-init contrail-vrouter-kernel-init"
 contrail_image_list+=$VROUTER_INIT_IMAGES
 
-COMMAND_NEEDED=="${COMMAND_NEEDED:-true}"
+COMMAND_NEEDED="${COMMAND_NEEDED:-true}"
 if [[ "$COMMAND_NEEDED" == "true" ]]; then
   COMMAND_IMAGES=" contrail-command contrail-command-deployer"
   contrail_image_list+=$COMMAND_IMAGES
