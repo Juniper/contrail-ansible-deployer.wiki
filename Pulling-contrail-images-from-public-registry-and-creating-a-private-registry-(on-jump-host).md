@@ -23,7 +23,7 @@ touch /var/tmp/pull_containers_from_public_repo.sh
 chmod +x /var/tmp/pull_containers_from_public_repo.sh
 
 cat > /var/tmp/pull_containers_from_public_repo.sh << "EOF"
-!/bin/#!/usr/bin/env bash
+#!/bin/bash
 
 cd /var/tmp/; git clone https://github.com/Juniper/contrail-ansible-deployer.git -b R5.0
 
@@ -92,7 +92,7 @@ export CONTAINER_IMAGE_DIR="/var/tmp/container_images"
 ```
 
 ```bash
-!/bin/#!/usr/bin/env bash
+#!/bin/bash
 
 touch /var/tmp/push_images_to_private_registry_repo.sh
 chmod +x /var/tmp/push_images_to_private_registry_repo.sh
