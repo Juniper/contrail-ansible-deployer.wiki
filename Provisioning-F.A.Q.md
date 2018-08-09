@@ -234,15 +234,15 @@ nova-compute-default-z8qvb            0/1       CrashLoopBackOff   4          15
 
 **Reason:** Libvirt is started by default on many operating systems. Only one copy of libvirt may be running at a time.
 
-**Resolution:** Please check if libvirtd present on the host and remove/disable it on any machines that will be deployment targets. More than one instance of libvirtd is not supported.
+**Resolution:** Please check if libvirtd present on the host. Remove/Disable the libvirtd if it is running on any machines that will be deployment targets. More than one instance of libvirtd is not supported.
 
 How to disable it:
  * service libvirt-bin stop
  * update-rc.d libvirt-bin disable
 
-On Ubuntu, apparmor will sometimes prevent libvirt from working, with error **/usr/sbin/libvirtd: error while loading shared libraries: libvirt-admin.so.0: cannot open shared object file: Permission denied**. To fix execute the below command.
+On Ubuntu, apparmor will sometimes prevent libvirtd from working, with error **/usr/sbin/libvirtd: error while loading shared libraries: libvirt-admin.so.0: cannot open shared object file: Permission denied**. To fix, execute the below command.
  * sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd 
 
 Or just remove it with host's package manager
 
-Ref: [link](https://bugs.launchpad.net/kolla/+bug/1687459/comments/2)
+Reference: [link](https://bugs.launchpad.net/kolla/+bug/1687459/comments/2)
