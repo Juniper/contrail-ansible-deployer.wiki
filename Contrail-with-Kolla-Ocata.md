@@ -94,7 +94,7 @@ global_configuration:
 contrail_configuration:
   # Set UPGRADE_KERNEL to True to automatically install the latest kernel version
   UPGRADE_KERNEL: True
-  CONTRAIL_VERSION: latest
+  CONTRAIL_VERSION: <container-tag>  # Ex: latest
   CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: <Gateway IP>
   AUTH_MODE: keystone
