@@ -207,6 +207,9 @@ For 5.0.0 release you need to specify CONFIG_NODEMGR__DEFAULTS__minimum_diskGB i
 
 
 #### 12. VM for controller has 16Gb or less (demo version). Setup is not stable. All memory is consumed by several Java apps:
+#### Or
+#### Error response from daemon: grpc: the connection is unavailable
+
 
 Java memory can be limited with next statement in configuration:
 
