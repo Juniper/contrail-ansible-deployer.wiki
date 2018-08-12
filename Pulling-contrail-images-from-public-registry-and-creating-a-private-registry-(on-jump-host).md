@@ -92,12 +92,11 @@ export CONTAINER_IMAGE_DIR="/var/tmp/container_images"
 ```
 
 ```bash
-#!/bin/bash
-
 touch /var/tmp/push_images_to_private_registry_repo.sh
 chmod +x /var/tmp/push_images_to_private_registry_repo.sh
 
 cat > /var/tmp/push_images_to_private_registry_repo.sh << "EOF"
+#!/bin/bash
 cd $CONTAINER_IMAGE_DIR
 
 for filename in *.tgz; do
