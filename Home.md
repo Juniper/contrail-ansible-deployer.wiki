@@ -1,4 +1,4 @@
-[Deploying Contrail with Openstack](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Kolla-Ocata)
+[Deploying Contrail with Openstack](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Openstack-Kolla)
 
 [Debugging Contrail Containers](https://github.com/Juniper/contrail-ansible-deployer/wiki/Debugging-contrail-code-in-contrail-microservices)
 
