@@ -94,10 +94,12 @@ global_configuration:
   CONTAINER_REGISTRY_USERNAME: <RegistryUserName>
   CONTAINER_REGISTRY_PASSWORD: <Password>
 contrail_configuration:
+  CLOUD_ORCHESTRATOR: openstack
+  OPENSTACK_VERSION: queens
+  CONTRAIL_VERSION: 5.0-198
   # Set UPGRADE_KERNEL to True to automatically install the latest kernel version
   UPGRADE_KERNEL: True
   CONTRAIL_VERSION: <container-tag>  # Ex: latest or any private-repo containers tag.
-  CLOUD_ORCHESTRATOR: openstack
   VROUTER_GATEWAY: <Gateway IP>
   AUTH_MODE: keystone
   KEYSTONE_AUTH_URL_VERSION: /v3
