@@ -95,7 +95,9 @@ global_configuration:
   CONTAINER_REGISTRY_PASSWORD: <Password>
 contrail_configuration:
   CLOUD_ORCHESTRATOR: openstack
+  # Default value for OPENSTACK_VERSION is 'ocata'
   OPENSTACK_VERSION: queens
+  # Default value for CONTRAIL_VERSION is 'latest'
   CONTRAIL_VERSION: 5.0-198
   # Set UPGRADE_KERNEL to True to automatically install the latest kernel version
   UPGRADE_KERNEL: True
