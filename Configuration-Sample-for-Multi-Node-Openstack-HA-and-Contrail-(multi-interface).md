@@ -92,6 +92,9 @@ contrail_configuration:
   # For EVPN VXLAN TSN
   ENCAP_PRIORITY: "VXLAN,MPLSoUDP,MPLSoGRE"
   VROUTER_GATEWAY: 192.168.10.1
+  # Avoid Java apps consuming more space. 1g initial memory 2g maximum memory.
+  # 1g and 2g can be changed according memory availability.
+  JVM_EXTRA_OPTS: "-Xms1g -Xmx2g"
 
 kolla_config:
   kolla_globals:
