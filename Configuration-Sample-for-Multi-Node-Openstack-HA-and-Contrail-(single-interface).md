@@ -77,6 +77,9 @@ contrail_configuration:
   # Optional: The IP where Keystone Service is running. Derived to be same as kolla_internal_vip_address
   KEYSTONE_AUTH_HOST: <Keystone Node IP>
   KEYSTONE_AUTH_URL_VERSION: /v3
+  # Avoid Java apps consuming more space. 1g initial memory 2g maximum memory.
+  # 1g and 2g can be changed according memory availability. Not mandatory, can be removed if more memory available.
+  JVM_EXTRA_OPTS: "-Xms1g -Xmx2g"
 kolla_config:
   kolla_globals:
     # This needs to be a virtual IP where openstack services will be accessible on.
