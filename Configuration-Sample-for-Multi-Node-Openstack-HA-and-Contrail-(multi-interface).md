@@ -13,6 +13,11 @@ _**NOTE:**_ If you have host-specific parameters, for example, if your interface
 
 ```
 
+global_configuration:
+  CONTAINER_REGISTRY: hub.juniper.net/contrail-nightly
+  REGISTRY_PRIVATE_INSECURE: False
+  CONTAINER_REGISTRY_USERNAME: <RegistryUserName>
+  CONTAINER_REGISTRY_PASSWORD: <RegistryPassword>
 provider_config:
   bms:
     ssh_pwd: <Pwd>
@@ -84,7 +89,7 @@ contrail_configuration:
   CLOUD_ORCHESTRATOR: openstack
   # Use this to specify the IP addresses on each contrail node where Contrail services are to be hosted.
   # In this instance, all contrail services will run on the control-data subnet (192.168.10.0/24)
-  CONTROLLER_NODES: 192.168.10.4,192.168.10.5,192.168.10.6
+  CONTROL_NODES: 192.168.10.4,192.168.10.5,192.168.10.6
 
   KEYSTONE_AUTH_URL_VERSION: /v3
   # Add following line for TSN Compute Node
@@ -99,11 +104,7 @@ contrail_configuration:
 kolla_config:
   kolla_globals:
     # Virtual IP where Openstack services are accessible (haproxy/keepalived will be used on this IP)
-    kolla_internal_vip_address: 192.168.10.100
-    # Virtual IP where openstack services are accessible on the Management subnet.
-    kolla_external_vip_address: 10.0.0.100
-    # IP where Contrail API server is running on
-    contrail_api_interface_address: 192.168.10.4
+    kolla_internal_vip_address: 10.0.0.100
   kolla_passwords:
     keystone_admin_password: <Keystone Admin Password>
 ```
