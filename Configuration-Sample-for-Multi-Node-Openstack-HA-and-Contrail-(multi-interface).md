@@ -87,6 +87,8 @@ instances:
         TSN_EVPN_MODE: True
 contrail_configuration:
   CLOUD_ORCHESTRATOR: openstack
+  OPENSTACK_VERSION: queens
+  CONTRAIL_VERSION: 5.0-198
   # Use this to specify the IP addresses on each contrail node where Contrail services are to be hosted.
   # In this instance, all contrail services will run on the control-data subnet (192.168.10.0/24)
   CONTROL_NODES: 192.168.10.4,192.168.10.5,192.168.10.6
