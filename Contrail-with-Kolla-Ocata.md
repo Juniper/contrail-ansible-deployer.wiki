@@ -91,6 +91,8 @@ instances:
 global_configuration:
   CONTAINER_REGISTRY: <Registry FQDN/IP>:<Registry Port>
   REGISTRY_PRIVATE_INSECURE: True
+  CONTAINER_REGISTRY_USERNAME: <RegistryUserName>
+  CONTAINER_REGISTRY_PASSWORD: <Password>
 contrail_configuration:
   # Set UPGRADE_KERNEL to True to automatically install the latest kernel version
   UPGRADE_KERNEL: True
