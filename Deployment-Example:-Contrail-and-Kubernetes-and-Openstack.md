@@ -24,6 +24,8 @@ Each VM has the following resources:
 
 **NOTE**: This is just an example deployment for simple test purposes. It is NOT a sizing recommendation or specification.
 
+***IMPORTANT***: It is not recommended to run nested virtualization, so a VM with openstack-compute role is a very bad idea. This role should run in _provider: bms_. We are showing _provider: kvm_ as a poor (wo)man approach for someone who wants to see the solution from a functional perspective and only has one server.
+
 A similar procedure exists for a setup where functions run directly on BMS, or on public cloud infrastructure (AWS, GCP, Azure). The corresponding examples will be added.
 
 ## Preparing the BMS
