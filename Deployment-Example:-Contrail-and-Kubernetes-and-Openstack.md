@@ -104,7 +104,6 @@ instances:
 global_configuration:
   CONTAINER_REGISTRY: opencontrailnightly
 contrail_configuration:
-  CONTAINER_REGISTRY: opencontrailnightly
   CONTRAIL_VERSION: latest
   UPGRADE_KERNEL: true
   AUTH_MODE: keystone
@@ -146,7 +145,7 @@ At the end of the procedure you should also be able to connect to the Contrail w
 
 1. From your computer terminal, create SSH forwarding tunnel. Assuming the IP addresses in the example:
 
-`spawn ssh -L 8143:192.168.122.100:8143 root@172.16.10.1`
+`ssh -L 8143:192.168.122.100:8143 root@10.87.64.23`
 
 2. At your web browser, connect to URL http://localhost:8143 , user admin , password c0ntrail123 . There is currently an issue by which you may need to refresh the browser after authentication.
 
