@@ -1,4 +1,4 @@
-For the sake of this exercise, assume that a contrail cluster has been successfully provisioned using the instances.yaml given below and following the steps given [in this Wiki](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Kolla-Ocata).
+For the sake of this exercise, assume that a contrail cluster has been successfully provisioned using the instances.yaml given below and following the steps given [in this Wiki](https://github.com/Juniper/contrail-ansible-deployer/wiki/Contrail-with-Openstack-Kolla).
 
 ```
 provider_config:                                                                                
