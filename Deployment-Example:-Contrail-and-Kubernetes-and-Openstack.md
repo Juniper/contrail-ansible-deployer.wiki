@@ -173,5 +173,6 @@ yum install -y git
 git clone https://github.com/virtualhops/k8s-demo
 kubectl create -f k8s-demo/po-ubuntuapp.yml
 kubectl create -f k8s-demo/rc-frontend.yml
-
+kubectl expose rc/frontend
+kubectl exec -it ubuntuapp curl frontend # many times
 
