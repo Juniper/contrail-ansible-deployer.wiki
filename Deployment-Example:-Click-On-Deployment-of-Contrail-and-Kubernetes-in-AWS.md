@@ -19,7 +19,7 @@ Just click on this button to create the stack:
 
 1. Click Next. Give a name to the stack.
 2. Leave the AnsibleDeployerCommit to the default value: master
-3. Set the AnsibleDeployerConfigURL to this URL: https://s3.eu-west-2.amazonaws.com/contrail-k8s-workshop/aws-k8s-config.yaml
+3. Set the AnsibleDeployerConfigURL to this URL: https://s3.eu-west-1.amazonaws.com/contrail-k8s-workshop/aws-k8s-config.yaml
 4. Leave the AnsibleOrchestrator at its default value (kubernetes).
 5. Set InstallContrail to Yes.
 6. Remember - or - change the InstallPassword.
