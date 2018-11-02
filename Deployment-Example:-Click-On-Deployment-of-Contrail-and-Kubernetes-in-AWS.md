@@ -15,7 +15,7 @@ If you are connected as an IAM user, check the Appendix at the end of the docume
 
 Just click on this button to create the stack:
 
-<a href="https://console.aws.amazon.com/cloudformation/#/stacks/new?stackName=contrail-k8s&amp;templateURL=https://s3.eu-west-2.amazonaws.com/contrail-templates/aws-cloudformation-template.yaml" target="_blank"><img alt="Launch Stack" src="https://cdn.rawgit.com/buildkite/cloudformation-launch-stack-button-svg/master/launch-stack.svg"></a>
+<a href="https://console.aws.amazon.com/cloudformation/#/stacks/new?stackName=contrail-k8s&amp;templateURL=https://s3.eu-west-2.amazonaws.com/contrail-ansible-deployer/aws-cloudformation-template.yaml" target="_blank"><img alt="Launch Stack" src="https://cdn.rawgit.com/buildkite/cloudformation-launch-stack-button-svg/master/launch-stack.svg"></a>
 
 1. Click Next. Give a name to the stack.
 2. Leave the AnsibleDeployerCommit to the default value: master
