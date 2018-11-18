@@ -10,6 +10,13 @@ Deploying Kolla containers using contrail-kolla-ansible and contrail containers 
 
 The steps given below assume a **Centos 7.5** base host with kernel 3.10.0-862.3.2.el7.x86_64. vRouter has [dependency](https://github.com/Juniper/contrail-ansible-deployer/wiki/Provisioning-F.A.Q#5-vrouter-module-is-not-getting-installed-on-the-computes-vrouter-container-in-error-state-and-docker-logs-show-the-error-like-this) with host kernel.
 
+#### 1.0 Install pre-requisite packages
+
+```
+yum install -y python-pip
+pip install requests
+```
+
 #### 1.1 Install Ansible 
 
 ```
