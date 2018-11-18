@@ -33,6 +33,8 @@ A similar procedure exists for a setup where functions run directly on BMS, or o
 The server is installed with Centos 7.5. Here are some preparation steps:
 
 ```
+yum install -y python-pip
+pip install requests
 yum install -y epel-release
 yum install -y python-urllib3 libguestfs-tools libvirt-python virt-install libvirt git ansible python-pip
 service libvirtd start
@@ -175,4 +177,3 @@ kubectl create -f k8s-demo/po-ubuntuapp.yml
 kubectl create -f k8s-demo/rc-frontend.yml
 kubectl expose rc/frontend
 kubectl exec -it ubuntuapp curl frontend # many times
-
