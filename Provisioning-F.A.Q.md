@@ -251,3 +251,15 @@ On Ubuntu, apparmor will sometimes prevent libvirtd from working, with error **/
 Or just remove it with host's package manager
 
 Reference: [link](https://bugs.launchpad.net/kolla/+bug/1687459/comments/2)
+
+#### 14. Error due to "requests" package not found:
+
+Reference: [link](https://bugs.launchpad.net/juniperopenstack/+bug/1803809)
+Workaround (on the deployer node):
+
+```
+yum -y install python-pip                                                                                                                                
+pip install requests
+```
+
+Till this is fixed as part of containerized solution/pre install
