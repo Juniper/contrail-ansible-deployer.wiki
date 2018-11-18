@@ -254,7 +254,7 @@ Reference: [link](https://bugs.launchpad.net/kolla/+bug/1687459/comments/2)
 
 #### 14. Error due to "requests" package not found:
 
-Reference: [link](https://bugs.launchpad.net/juniperopenstack/+bug/1803809)
+Reference: [Bug filed](https://bugs.launchpad.net/juniperopenstack/+bug/1803809)
 Workaround (on the deployer node):
 
 ```
