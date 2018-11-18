@@ -5,7 +5,11 @@
 ```
 
 * Install required/useful tools
+
+
 ```
+yum install -y python-pip
+pip install requests
 yum -y install epel-release git ansible net-tools
 ```
 
