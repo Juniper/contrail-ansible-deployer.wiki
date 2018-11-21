@@ -199,7 +199,7 @@ The conditional check 'roles[instance_name].webui is defined or roles[instance_n
 
 ```
 contrail_configuration:
-    CONFIG_DTABASE_NODEMGR__DEFAULTS__minimum_diskGB: "2"
+    CONFIG_DATABASE_NODEMGR__DEFAULTS__minimum_diskGB: "2"
     DATABASE_NODEMGR__DEFAULTS__minimum_diskGB: "2"
 ``` 
 
