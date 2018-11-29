@@ -13,6 +13,7 @@ The steps given below assume a **Centos 7.5** base host with kernel 3.10.0-862.3
 #### 1.0 Install pre-requisite packages
 
 ```
+yum -y install epel-release 
 yum install -y python-pip
 pip install requests
 ```
@@ -20,7 +21,6 @@ pip install requests
 #### 1.1 Install Ansible 
 
 ```
-yum -y install epel-release 
 yum -y install git ansible-2.4.2.0
 ```
 
