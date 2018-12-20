@@ -53,14 +53,10 @@ docker cp $INSTANCES_FILE contrail_kolla_ansible_deployer:/root/contrail-ansible
 
 ```
 docker exec -it contrail_kolla_ansible_deployer bash
+cd /root/contrail-ansible-deployer
 ```
 
 Once you are inside the container, run the following commands to deploy OpenStack cluster with Contrail.
-
-```
-yum -y install sshpass
-cd /root/contrail-ansible-deployer
-```
 
 1. Configure deployment nodes
 ```
@@ -69,7 +65,7 @@ ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/configure_ins
 
 2. Install OpenStack
 ```
-ansible-playbook -i inventory/ playbooks/install_openstack.yml
+ansible-playbook -i inventory/ -e orchestrator=openstack playbooks/install_openstack.yml
 ```
 
 3. Install Contrail
