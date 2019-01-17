@@ -46,7 +46,7 @@ provider_config:
     ntpserver: <NTP Server>
     domainsuffix: local
 instances:
-  bms1:
+  <Server Hostname>:
     provider: bms
     ip: <BMS IP>
     roles:
@@ -82,7 +82,7 @@ provider_config:
     ntpserver: <NTP Server>
     domainsuffix: local
 instances:
-  bms1:
+ <Server Hostname>:
     provider: bms
     ip: <BMS IP>
     roles:
