@@ -35,7 +35,7 @@ provider_config:
    ssh_private_key: /root/.ssh/id_rsa
    domainsuffix: local
 instances:
-  bms1:
+  <Server 1 Hostname>:
    provider: bms
    roles:            # Optional.  If roles is not defined, all below roles will be created
       config_database:         # Optional.
@@ -47,7 +47,7 @@ instances:
       k8s_master:              # Optional.
       kubemanager:             # Optional.
    ip: <BMS1 IP>
-  bms2:
+  <Server 2 Hostname>:
    provider: bms
    roles:            # Optional.  If roles is not defined, all below roles will be created
      vrouter:        # Optional.
