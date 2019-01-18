@@ -127,6 +127,7 @@ kolla_config:
     enable_ironic: "no"
     enable_swift: "no"
 ```
+For more information about the contents of this file, see [this page](https://www.juniper.net/documentation/en_US/contrail5.0/topics/concept/install-contrail-overview-ansible-50.html#jd0e124).
 
 ## Deploying the Cluster
 
