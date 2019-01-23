@@ -101,8 +101,8 @@ global_configuration:
   CONTAINER_REGISTRY_PASSWORD: <Password>
 contrail_configuration:
   CLOUD_ORCHESTRATOR: openstack
-  # Default value for OPENSTACK_VERSION is 'ocata'
-  OPENSTACK_VERSION: queens
+  # Default value for OPENSTACK_VERSION is 'queens'
+  OPENSTACK_VERSION: ocata
   # Default value for CONTRAIL_VERSION is 'latest'. The version must be available in
   # registry specified in CONTAINER_REGISTRY
   CONTRAIL_VERSION: 5.0-198
