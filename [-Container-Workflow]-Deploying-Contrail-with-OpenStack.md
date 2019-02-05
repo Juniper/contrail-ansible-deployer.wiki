@@ -35,7 +35,7 @@ export CAD_IMAGE=opencontrailnightly/contrail-kolla-ansible-deployer:master-<BUI
 
 **Start Docker Container**
 ```
-docker run -it --network host -d --name contrail_kolla_ansible_deployer $CAD_IMAGE
+docker run -td --net host --name contrail_kolla_ansible_deployer $CAD_IMAGE
 ```
 
 ## 3. Copy Configuration files to Container
