@@ -1,3 +1,4 @@
+NOTE: Refer [this](https://github.com/Juniper/contrail-ansible-deployer/wiki/%5B-Container-Workflow%5D-Deploying-Contrail-with-OpenStack) documentation to use contrail-kolla-ansible-deployer **container** to deploy Contrail with OpenStack Kolla.
 
 Deploying Kolla containers using contrail-kolla-ansible and contrail containers using contrail-ansible-deployer involves the following broad steps:
 
