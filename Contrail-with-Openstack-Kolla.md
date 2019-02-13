@@ -22,7 +22,8 @@ pip install requests
 #### 1.1 Install Ansible 
 
 ```
-yum -y install git ansible-2.5.2.0
+yum -y install git
+pip install ansible==2.5.2.0
 ```
 
 #### 1.2 Clone contrail-ansible-deployer
