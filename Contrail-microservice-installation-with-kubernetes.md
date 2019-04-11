@@ -1,4 +1,4 @@
-
+=========DEPRECATED============
 * Re-image node to centos 7.5 :
 ``` 
 /cs-shared/server-manager/client/server-manager reimage --server_id <Server ID> centos-7.5
