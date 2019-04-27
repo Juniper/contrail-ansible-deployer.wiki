@@ -145,3 +145,34 @@ ansible-playbook  -i inventory/ -e orchestrator=openstack playbooks/install_cont
 ```
 
 The `--tags nova` option tells the kolla playbooks to run only the nova role so that the other containers are more or less undisturbed. This is very important because if this option is omitted (especially when multiple open stack nodes are running with HA), the mariadb galera cluster will go out of sync and will never converge. The only option in that case is to destroy the whole openstack cluster.
+
+## Removing a compute
+
+Removing a compute is a similar exercise. Make sure the entry for the compute node exists in the instances.yaml but with empty list of roles. Also add the following section if it does not exists with the `ENABLE_DESTROY` variable. Like so:
+
+```
+global_configuration:
+    ENABLE_DESTROY: True
+...
+...
+instances:
+...
+...
+  srvr5:                                                       
+    provider: bms
+    ip: 192.168.1.55
+    roles:
+...
+...
+```
+
+Now run the following playbooks to remove the compute from Openstack and contrail config_api:
+
+```
+ansible-playbook  -i inventory/ -e orchestrator=openstack --tags nova playbooks/install_openstack.yml
+ansible-playbook  -i inventory/ -e orchestrator=openstack playbooks/install_contrail.yml
+```
+
+_Known Issues:_ The following scenarios do not work for the deletion of computes yet and will be fixed asap:
+1. When keystone v3 is used. Note that default for Queens and Rocky deployments is v3.
+2. When `SSL_ENABLE` is set to `yes`
